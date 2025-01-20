@@ -1,66 +1,88 @@
 ![wiRedPanda Logo](https://github.com/GIBIS-UNIFESP/wiRedPanda/blob/master/app/resources/icons/128x128/wpanda.png)
 
+# Welcome to the wiRedPanda Wiki!
 
-Welcome to the wiRedPanda Wiki! Don't know how to start? Maybe this will help you:
+Not sure where to start? We've got you covered! Explore the topics below to dive into the world of logic circuits with wiRedPanda:  
 
-* [Learning Path](#learning-path)
-* [Sharing Projects](#sharing-projects)
-* [Contributing](#contributing)
+- [Learning Path](#learning-path)  
+- [Project Ideas](#project-ideas)  
+- [Sharing Projects](#sharing-projects)  
+- [Contributing](#contributing)  
+
+---
 
 ## Learning Path
 
-If you don't know the right path to learn about logic circuits, there is always someone saying some ways (here's ours)...
+New to logic circuits? Here's a simple roadmap to guide your learning journey:  
 
-*Binary Logic ➡️ Combinational Circuits ➡️ Sequential Circuits*
+**Binary Logic ➡️ Combinational Circuits ➡️ Sequential Circuits**  
 
-* Binary Logic:
-    - Bases: Decimal, Hexadecimal, Binary and Octal
-    - BCD(Binary-coded decimal), Gray code and floating-point binaries
-    - Truthtables and boolean algebra
-    - Operations: Adding, subtracting, multiplying and dividing
-    - Adders
+### Binary Logic  
+Learn the fundamentals:  
+- Number systems: Decimal, Hexadecimal, Binary, Octal  
+- Special codes: BCD (Binary-Coded Decimal), Gray Code, Floating-point Binaries  
+- Boolean Algebra and Truth Tables  
+- Arithmetic operations: Addition, Subtraction, Multiplication, Division  
+- Building blocks: Adders  
 
-* Combinational Circuits:
-    - Multiplexers and Demultiplexers
-    - Enablers
-    - Encoders and Decoders
+### Combinational Circuits  
+Understand the basics of combining logic:  
+- Multiplexers and Demultiplexers  
+- Enablers  
+- Encoders and Decoders  
 
-* Sequential Circuits:
-    - Memory basics: Latches and Flip-Flops
-        - Main memory elements: D-Latch, SR-Latch, JK-Flip-Flop
-    - Registers and Counters
+### Sequential Circuits  
+Explore circuits that rely on memory:  
+- Memory basics: Latches and Flip-Flops  
+  - Key elements: D-Latch, SR-Latch, JK-Flip-Flop  
+- Registers and Counters  
 
-### Project Ideas
+---
 
-* Beginner:
-    - Full Adder
-    - 3-bit calculator
-    - Multiplexer
+## Project Ideas  
 
-* Intermediate:
-    - Binary to BCD converter(with display)
-    - Octal to binary decoder
+Start building and reinforcing your knowledge with these project suggestions:  
 
-* Advanced:
-    - 8-bit reverse counter 
+### Beginner  
+- Full Adder  
+- 3-bit Calculator  
+- Multiplexer  
 
+### Intermediate  
+- Binary to BCD Converter (with display)  
+- Octal to Binary Decoder  
 
-## Sharing Projects
+### Advanced  
+- 8-bit Reverse Counter  
 
-If you created a cool project with panda, please share with us! This way we can show how it's a nice and fun way to learn about the logic circuits world. Oh... unsure? Here's the guideline you looked for 😎
+---
 
-> Name: Super Mega Cool Logic Circuit 💡
-> 
-> Description: It's the *crème de la crème* learning tool about logic circuits
-> 
-> Github Repo: Yes, you can clone this and use too! Just click [here](https://github.com/GIBIS-UNIFESP/wiRedPanda)!
-> 
-> Creators: wiRedPanda Team
+## Sharing Projects  
 
-## Contributing
+Created something awesome using wiRedPanda? Share it with us! Your project could inspire others to explore the fascinating world of logic circuits. Here's an example to guide you:  
 
-There are some ways to contribute with this project:
+> **Project Name**: Super Mega Cool Logic Circuit 💡  
+> **Description**: The *crème de la crème* learning tool for logic circuits!  
+> **GitHub Repository**: [Clone it here!](https://github.com/GIBIS-UNIFESP/wiRedPanda)  
+> **Creators**: The wiRedPanda Team  
 
-1. If you know some C++/Qt development, you can fork the repository and create a pull request with a clear message of what you've done
-2. In case you just want to see a new feature to help you maximize your project, you can describe the idea in our ["Ideas"](https://github.com/GIBIS-UNIFESP/wiRedPanda/discussions/categories/ideas) page
-3. If you just think that this is a cool project, please give us a ⭐ and share with your friends! This is the best way to allow learning to become more tangible for everyone
+Show off your creativity and help us spread the word about this fun and engaging learning tool!
+
+---
+
+## Contributing  
+
+Want to contribute to wiRedPanda? Here's how you can help:  
+
+1. **Code Contributions**:  
+   - If you're skilled in C++ and Qt, fork the repository and submit a pull request. Be sure to include a clear message explaining your changes.  
+
+2. **Feature Requests**:  
+   - Got an idea for a new feature? Share it on our [Ideas page](https://github.com/GIBIS-UNIFESP/wiRedPanda/discussions/categories/ideas).  
+
+3. **Spread the Word**:  
+   - Like what you see? Give us a ⭐ and share wiRedPanda with your friends. Every star and share helps us bring logic circuit learning to more people!  
+
+---
+
+With wiRedPanda, logic circuits are no longer intimidating—they're exciting and fun. Start your journey today! 🚀
