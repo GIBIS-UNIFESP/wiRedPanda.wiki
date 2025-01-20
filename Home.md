@@ -9,7 +9,7 @@ Welcome to the wiRedPanda Wiki! Don't know how to start? Maybe this will help yo
 
 ## Learning Path
 
-If you don't know the right path to learn about logic circuits, there is always someone saying some ways(here's ours)...
+If you don't know the right path to learn about logic circuits, there is always someone saying some ways (here's ours)...
 
 *Binary Logic ➡️ Combinational Circuits ➡️ Sequential Circuits*
 
