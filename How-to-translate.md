@@ -1,7 +1,3 @@
-## Todo
-- Add Weblate/Transifex instructions for web translating.
-- Should translation commits always be done in a specific branch?
-
 ## Using Qt Linguist
 
 1. Open **Qt 6.x terminal** from the Start menu (do not use **Qt 5**, as it will lead to problems).
@@ -19,3 +15,7 @@
 7. Run `lupdate-pro -no-obsolete WPanda.pro` to clean unused strings.
 8. Commit your changes and push them.
 9. **Done!** 🎉
+
+## Todo
+- Add Weblate/Transifex instructions for web translating.
+- Should translation commits always be done in a specific branch?
