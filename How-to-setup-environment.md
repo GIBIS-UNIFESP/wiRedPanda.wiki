@@ -16,4 +16,6 @@
    - **Note**: Do not use the **"Download ZIP"** button, as it does not include the `.git` folder, preventing you from committing changes.  
 6. Open **Qt Creator** and click **"Open Project"**. Navigate to the **wiRedPanda** folder and select the `WPanda.pro` file.  
 7. Click the **Play** button (bottom left) to compile and run.  
-8. **Done!** 🎉  
+8. **Done!** 🎉
+
+TODO: make note about MSVC being 6x faster than gcc on Windows
