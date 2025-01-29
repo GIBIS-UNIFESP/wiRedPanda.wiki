@@ -1,50 +1,36 @@
-# Instructions
+## 1. Open Inkscape (or another vector graphics editor of your choice)
+   - Design the vector image
+   - Save the file in svg format into `wiRedPanda/app/resources/`  
+   - Depending on the type of logic element you may also place it in a specific subfolder (input/output/etc)
 
-## 1. Open the Inkscape application
-1.1. Design the IC  
-1.2. Save in the `wiRedPanda-master/app/resources/` (may vary)  
-    1.2.1. The saved format is `"SVG".svg`  
-    1.2.2. In this case, the folder used was `memory/dark` and `memory/light`  
+## 2. Open Qt Creator
+2.1. Open the **wiRedPanda** project  
 
-## 2. Open QT
-2.1. Open the project in the `wiRedPanda-master/app` folder (Qt Project file format)  
-2.2. Open `app/config/element/Headers` folder  
-    2.2.1. Create a new `.h` file  
-    2.2.2. Enter the file name (next)  
-    2.2.3. Add the file to `element.pri`  
-    2.2.4. Make the code (or adapt an existing one)  
+2.2 Create the new element class
+   - Right click on `app/config/element` folder and click on `Add New...`
+   - Select `C++ Class` and click `Choose`
+   - Write the class name and leave the rest as is and click `Next >` and `Finish`
+   - Write the code for the new element (`and.h/and.cpp` is a simple class that can be used as reference)
 
-2.3. Open the `app/config/element/Sources` folder  
-    2.3.1. Create a new `.cpp` file  
-    2.3.2. Enter the file name (next)  
-    2.3.3. Add the file to `element.pri`  
-    2.3.4. Make the code  
+2.3 Open `ElementFactory::buildLogicElement` (Ctrl + K then type `: ElementFactory::buildLogicElement`)  
+See if you can use one of the existing LogicElement classes (LogicInput/LogicOutput/LogicNone)  
+If not:
+   - Right click on `app/config/logicelement` folder and click on `Add New...`
+   - Select `C++ Class` and click `Choose`
+   - Write the class name (prefix it with "Logic") and leave the rest as is and click `Next >` and `Finish`
+   - Write the code for the new element (`logicand.h/logicand.cpp` is a simple class that can be used as reference)
 
-2.4. Open the `app/config/logicelement/Headers` folder  
-    2.4.1. Create a new `.h` file  
-    2.4.2. Enter the file name (next)  
-    2.4.3. Add the file to `logicelement.pri`  
-    2.4.4. Make the code  
+2.6. Open `MainWindow::populateLeftMenu` (Ctrl + K then type `: MainWindow::populateLeftMenu`)
+   - Add the new element in the appropriate menu
 
-2.5. Open the `app/config/logicalelement/Source` folder  
-    2.5.1. Create a new `.cpp` file  
-    2.5.2. Enter the file name (next)  
-    2.5.3. Add the file to `logicelemente.pri`  
-    2.5.4. Make the code (special attention to the `void Logic` function)  
+2.7. Open `enums.h` (Ctrl + K then type `enums.h`)
+   - Add a new entry in `ElementType` with the same name as the class created in step 2.2 and use the highest number + 1 as id
 
-2.6. Open the folder in `app/config/Sources/app`  
-    2.6.1. Open the `mainwindow.cpp` file  
-    2.6.2. Find the function `void MainWindow::populateLeftMenu` (~line 1200)  
-    2.6.3. Add the name of the new element  
+2.8. Add the created image to the resource file
+   - Find the `.qrc` file in the same folder as where you saved the image file
+   - Right click the file and click "Open in Editor"
+   - Click the "Add Files" button to add your image
 
-2.7. Open the folder in `app/config/Headers/app`  
-    2.7.1. Open the `enums.h` file  
-    2.7.2. Add the new element and a new code (needs to be unique)  
-
-2.8. Add the created image to the `app/config/Resources/` (may vary)  
-    2.8.1. Right-click then open in editor  
-    2.8.2. In this case, add the images to `memory/light` and `memory/dark`  
-
-2.9. Open the file in `app/config/Sources/elementfactory.cpp`  
-    2.9.1. At the beginning of the file, add the `#include` of the `.h` file  
-    2.9.2. At the end of the file, add the case of the element  
+2.9. Open `ElementFactory::buildLogicElement` (Ctrl + K then type `: ElementFactory::buildLogicElement`)
+   - Add your created classes to the switch/case
+   - `#include yourclass.h` in the beggining of the file 
