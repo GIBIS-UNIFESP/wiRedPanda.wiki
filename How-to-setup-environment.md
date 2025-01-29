@@ -4,7 +4,7 @@ Optional:
 **TODO**: 
 * show how to use the mergetool
 * show how to config vscode in github desktop
-* show how to use vscode to compile/run wiRedPanda using cmake
+* show how to use vscode to compile/run wiRedPanda using cmake (need cmake and c++ extensions)
 * add ccache step
 
 ## Windows Installation Guide
