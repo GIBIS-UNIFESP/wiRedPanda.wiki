@@ -16,6 +16,6 @@
 8. Commit your changes and push them.
 9. **Done!** 🎉
 
-**Todo**
+**TODO**
 - Add Weblate/Transifex instructions for web translating.
 - Should translation commits always be done in a specific branch?
