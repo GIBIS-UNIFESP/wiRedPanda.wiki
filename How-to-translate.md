@@ -17,5 +17,5 @@
 9. **Done!** 🎉
 
 **TODO**
-- Add Weblate/Transifex instructions for web translating.
+- Add Weblate/Transifex/POEditor instructions for web translating.
 - Should translation commits always be done in a specific branch?
