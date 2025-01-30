@@ -6,13 +6,13 @@
 ## 2. Modify wiRedPanda code
 2.1. Open the **wiRedPanda** project in **Qt Creator**.  
 
-2.2 Create a new element class
+2.2. Create a new element class
    - Right-click on the `app/config/element` folder and click on **Add New...**.
    - Select **C++ Class** and click **Choose**.
    - Enter the class name, leave the rest as default, and click **Next >** and then **Finish**.
    - Write the code for the new element (you can use `and.h` and `and.cpp` as reference).
 
-2.3 Create a new logic class  
+2.3. Create a new logic class  
    - Open `ElementFactory::buildLogicElement` by pressing **Ctrl + K** and typing `: buildLogicElement`.
    - Check if you can use an existing `LogicElement` class (such as `LogicInput`, `LogicOutput`, or `LogicNone`).  
    - If none of the existing classes are suitable:
