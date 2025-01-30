@@ -1,5 +1,5 @@
 Optional:
-1. Download **Visual Studio Code** [here](https://code.visualstudio.com/download) to use it as a difftool/mergetool.
+1. Install **Visual Studio Code** [here](https://code.visualstudio.com/download) to use it as a difftool/mergetool.
 
 ## Windows Installation Guide
 
