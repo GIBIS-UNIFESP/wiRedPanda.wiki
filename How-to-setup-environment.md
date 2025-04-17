@@ -35,11 +35,11 @@ sudo apt-get install build-essential
 3. Install **Qt**:
    - **For Qt5**:
      ```sh
-     sudo apt-get install qt5-qmake qtbase5-dev
+     sudo apt-get install qtbase5-dev qtmultimedia5-dev libqt5svg5-dev
      ```
    - **For Qt6**:
      ```sh
-     sudo apt-get install qt6-qmake qtbase6-dev
+     sudo apt-get install qt6-base-dev qt6-multimedia-dev qt6-svg-dev
      ```
 4. Clone the repository to your computer:
 ```sh
@@ -75,7 +75,7 @@ git clone https://github.com/GIBIS-UNIFESP/wiRedPanda
 6. Click the **Play** button (bottom left) to compile and run.
 7. **Done!** 🎉
 
-**TODO**: 
+## **TODO**: 
 * show how to use the vscode mergetool
 * show how to config vscode in github desktop
 * show how to use vscode to compile/run wiRedPanda using cmake (need cmake and c++ extensions)
