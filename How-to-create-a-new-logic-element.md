@@ -1,5 +1,5 @@
 ## 1. Create the element image
-   - Design the vector image in **Inkscape** (or another vector graphics editor).
+   - Design the vector image in **Inkscape** (or another vector graphics editor of your choice).
    - Save the file in **SVG** format into `wiRedPanda/app/resources/`.  
    - Depending on the type of logic element, place it in a specific subfolder (e.g., `input/`, `output/`, etc.).
 
@@ -38,4 +38,8 @@
 2.7. Update `ElementFactory::buildLogicElement`
    - Open `ElementFactory::buildLogicElement` by pressing **Ctrl + K** and typing `: buildLogicElement`.
    - Add a case for your new class in the switch statement.
-   - Ensure to #include your class header from step 2.3 at the beginning of the file. 
+   - Ensure to #include your class header from step 2.3 at the beginning of the file.
+
+2.8. Register your class with Qt
+   - Open `registertypes.h` by pressing **Ctrl + K** and typing `registertypes.h`.
+   - Add a qRegisterMetaType for your class
