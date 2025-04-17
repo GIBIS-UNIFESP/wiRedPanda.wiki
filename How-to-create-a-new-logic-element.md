@@ -43,3 +43,5 @@
 2.8. Register your class with Qt
    - Open `registertypes.h` by pressing **Ctrl + K** and typing `registertypes.h`.
    - Add a qRegisterMetaType for your class
+
+## **Done!** 🎉
