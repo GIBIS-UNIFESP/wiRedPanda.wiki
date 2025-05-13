@@ -1,6 +1,3 @@
-Optional:
-1. Install **Visual Studio Code** [here](https://code.visualstudio.com/download) to use it as a difftool/mergetool.
-
 ## Windows Installation Guide
 
 1. Install **Git** [here](https://git-scm.com/downloads).
@@ -75,7 +72,10 @@ git clone https://github.com/GIBIS-UNIFESP/wiRedPanda
 6. Click the **Play** button (bottom left) to compile and run.
 7. **Done!** 🎉
 
-## **TODO**
+## Optional
+1. Install **Visual Studio Code** [here](https://code.visualstudio.com/download) to use it as a difftool/mergetool.
+
+## TODO
 * show how to use the vscode mergetool
 * show how to config vscode in github desktop
 * show how to use vscode to compile/run wiRedPanda using cmake (need cmake and c++ extensions)
