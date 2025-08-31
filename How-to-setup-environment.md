@@ -1,82 +1,319 @@
+# How to Setup Environment
+
+Complete guide to setting up your wiRedPanda development environment on Windows, Linux, or macOS.
+
+**Estimated Setup Time:** 30-45 minutes  
+**Required Disk Space:** ~2-3 GB (including Qt and tools)
+
+## System Requirements
+
+### Minimum Requirements
+
+- **OS:** Windows 10/11, Ubuntu 20.04+, macOS 10.15+
+- **RAM:** 4 GB (8 GB recommended)
+- **Storage:** 3 GB free space
+- **Compiler:** C++17 support required
+
+### Supported Qt Versions
+
+- **Qt 5.15.2** - Stable, recommended for production
+- **Qt 6.2+** - Latest features, recommended for development
+
 ## Windows Installation Guide
 
-1. Install **Git** [here](https://git-scm.com/downloads).
-   - During installation, you will be asked several configuration questions; you can keep all the defaults.
-2. (Optional) Install **GitHub Desktop** [here](https://desktop.github.com/download/).
-3. Install the **Microsoft compiler (MSVC)** [here](https://aka.ms/vs/17/release/vs_BuildTools.exe) and install the **"Desktop development with C++"** workload.
+1. **Install Git** from the [official Git website](https://git-scm.com/downloads).
+
+   During installation, you will be asked several configuration questions; you can keep all the defaults.
+
+2. **(Optional) Install GitHub Desktop** from the [GitHub Desktop website](https://desktop.github.com/download/).
+
+3. **Install the Microsoft compiler (MSVC)** from the [Visual Studio Build Tools](https://aka.ms/vs/17/release/vs_BuildTools.exe) and install the **"Desktop development with C++"** workload.
+
    - This step is not needed if you already have **Visual Studio** installed.
    - **wiRedPanda** also compiles with **GCC/Clang** but on Windows the **Microsoft compiler (MSVC)** is 6x faster.
-4. Install **Qt** [here](https://www.qt.io/download-qt-installer-oss).
+   ⚠️ **Important:** On Windows, avoid deep folder paths (>260 characters). Clone wiRedPanda close to the root (e.g., `C:\Dev\wiRedPanda`).
+
+4. **Install Qt** from the [Qt open source installer](https://www.qt.io/download-qt-installer-oss).
+
    - **For Qt5**: Check the **"Archive"** filter, then select **"MSVC 2019 32-bit"** under **Qt 5.15.2**.
    - **For Qt6**: Use the latest version available, select **"MSVC 2022 64-bit"**, and in **"Additional Libraries"**, select **"Qt Multimedia"**.
-5. Clone the repository to your computer.
-   - **Note**: Do not use the **"Download ZIP"** button, as it does not include the `.git` folder, preventing you from committing changes.
+
+5. **Clone the repository** to your computer.
+
+   **Note**: Do not use the **"Download ZIP"** button, as it does not include the `.git` folder, preventing you from committing changes.
+
    - **Using GitHub Desktop**: Click the green **"<> Code"** button on the repository homepage, then click **"Open with GitHub Desktop"** to clone the repository into your chosen folder.
    - **Using Git directly**: Run the following command:
+
      ```sh
      git clone https://github.com/GIBIS-UNIFESP/wiRedPanda
      ```
-6. Open **Qt Creator** and click **"Open Project"**. Navigate to the **wiRedPanda** folder and select the `WPanda.pro` file.
-7. Click the **Play** button (bottom left) to compile and run.
+
+6. **Open Qt Creator** and click **"Open Project"**. Navigate to the **wiRedPanda** folder and select the `CMakeLists.txt` file.
+
+7. **Compile and run** by clicking the **Play** button (bottom left).
+
 8. **Done!** 🎉
 
+### Windows Troubleshooting
+
+- **CMake not found:** Ensure Qt Creator's CMake is in PATH or install CMake separately
+- **MSVC not detected:** Run Qt Creator from Visual Studio Developer Command Prompt
+- **Path too long errors:** Move project closer to root directory (e.g., `C:\Dev\`)
+
 ## Linux Installation Guide
-1. Install **Git**:
-```sh
-sudo apt-get install git
-```
-2. Install **GCC**:
-```sh
-sudo apt-get install build-essential
-```
-3. Install **Qt**:
+
+1. **Install Git**:
+
+   ```sh
+   sudo apt-get install git
+   ```
+
+2. **Install GCC**:
+
+   ```sh
+   sudo apt-get install build-essential
+   ```
+
+3. **Install Qt**:
+
    - **For Qt5**:
+
      ```sh
      sudo apt-get install qtbase5-dev qtmultimedia5-dev libqt5svg5-dev
      ```
+
    - **For Qt6**:
+
      ```sh
      sudo apt-get install qt6-base-dev qt6-multimedia-dev qt6-svg-dev
      ```
-4. Clone the repository to your computer:
-```sh
-git clone https://github.com/GIBIS-UNIFESP/wiRedPanda
-```
-5. Open **Qt Creator** and click "**Open Project**". Navigate to the **wiRedPanda** folder and select the `WPanda.pro` file.
-6. Click the **Play** button (bottom left) to compile and run.
+
+4. **Clone the repository** to your computer:
+
+   ```sh
+   git clone https://github.com/GIBIS-UNIFESP/wiRedPanda
+   ```
+
+5. **Open Qt Creator** and click **"Open Project"**. Navigate to the **wiRedPanda** folder and select the `CMakeLists.txt` file.
+
+6. **Compile and run** by clicking the **Play** button (bottom left).
+
 7. **Done!** 🎉
 
+### Linux Troubleshooting
+
+- **Qt version conflicts:** Use `qtchooser` to select the correct Qt version
+- **Missing dependencies:** Run `sudo apt-get install cmake` if CMake is missing
+- **Permission denied:** Ensure you have write permissions in the clone directory
+
 ## macOS Installation Guide
-1. Install **Git**:
-```sh
-brew install git
-```
-2. Install **Xcode Command Line Tools**:
-```sh
-xcode-select --install
-```
-3. Install **Qt**:
+
+1. **Install Git**:
+
+   ```sh
+   brew install git
+   ```
+
+2. **Install Xcode Command Line Tools**:
+
+   ```sh
+   xcode-select --install
+   ```
+
+3. **Install Qt**:
+
    - **For Qt5**:
+
      ```sh
      brew install qt@5
      ```
+
    - **For Qt6**:
+
      ```sh
      brew install qt
      ```
-4. Clone the repository to your computer:
-```sh
-git clone https://github.com/GIBIS-UNIFESP/wiRedPanda
-```
-5. Open **Qt Creator** and click "**Open Project**". Navigate to the **wiRedPanda** folder and select the `WPanda.pro` file.
-6. Click the **Play** button (bottom left) to compile and run.
+
+4. **Clone the repository** to your computer:
+
+   ```sh
+   git clone https://github.com/GIBIS-UNIFESP/wiRedPanda
+   ```
+
+5. **Open Qt Creator** and click **"Open Project"**. Navigate to the **wiRedPanda** folder and select the `CMakeLists.txt` file.
+
+6. **Compile and run** by clicking the **Play** button (bottom left).
+
 7. **Done!** 🎉
 
-## Optional
-1. Install **Visual Studio Code** [here](https://code.visualstudio.com/download) to use it as a difftool/mergetool.
+### macOS Troubleshooting
 
-## TODO
-* show how to use the vscode mergetool
-* show how to config vscode in github desktop
-* show how to use vscode to compile/run wiRedPanda using cmake (need cmake and c++ extensions)
-* add ccache step
+- **Code signing issues:** Disable code signing in project settings for local development
+- **Qt not found:** Add Qt to PATH: `export PATH="/usr/local/opt/qt/bin:$PATH"`
+- **Xcode license:** Accept license with `sudo xcodebuild -license accept`
+
+## Building from Command Line
+
+### Using CMake Directly
+
+For all platforms, you can build without Qt Creator.
+
+**Prerequisites**: Install Ninja build system:
+
+- **Ubuntu/Debian**: `sudo apt install ninja-build`
+- **macOS**: `brew install ninja`  
+- **Windows**: Download from [ninja releases](https://github.com/ninja-build/ninja/releases) or use `choco install ninja`
+
+```bash
+# Configure and build (Qt5)
+cmake -B build -G Ninja -DCMAKE_PREFIX_PATH=/path/to/qt5
+cmake --build build
+
+# Or configure and build (Qt6)
+cmake -B build -G Ninja -DCMAKE_PREFIX_PATH=/path/to/qt6
+cmake --build build
+
+# Run
+./build/wiredpanda  # Linux/macOS
+.\build\wiredpanda.exe  # Windows
+```
+
+## Advanced Setup (Optional)
+
+### Using VS Code as Git Mergetool
+
+1. **Configure Git to use VS Code** as your merge and diff tool:
+
+   ```sh
+   git config --global merge.tool vscode
+   git config --global mergetool.vscode.cmd 'code --wait $MERGED'
+   git config --global diff.tool vscode
+   git config --global difftool.vscode.cmd 'code --wait --diff $LOCAL $REMOTE'
+   ```
+
+2. **Use the mergetool** when resolving conflicts:
+
+   ```sh
+   git mergetool
+   ```
+
+### Configuring VS Code in GitHub Desktop
+
+1. **Open GitHub Desktop** and go to **File > Options** (Windows) or **GitHub Desktop > Preferences** (macOS).
+
+2. **In the Integrations tab**, set:
+   - **External editor**: Visual Studio Code
+   - **Shell**: Command Prompt, PowerShell, or your preferred terminal
+
+3. **Use "Open in Visual Studio Code"** button in GitHub Desktop to open your repository in VS Code.
+
+### Using VS Code to Compile/Run wiRedPanda
+
+1. **Install required extensions**:
+   - **C/C++** (Microsoft)
+   - **CMake Tools** (Microsoft)
+   - **CMake** (twxs) - for syntax highlighting
+
+2. **Open the wiRedPanda folder** in VS Code.
+
+3. **Configure CMake**:
+   - Press `Ctrl+Shift+P` and run **"CMake: Select a Kit"**
+   - Choose your compiler (MSVC, GCC, or Clang)
+   - Press `Ctrl+Shift+P` and run **"CMake: Configure"**
+
+4. **Build the project**:
+   - Press `Ctrl+Shift+P` and run **"CMake: Build"**
+   - Or use the CMake Tools extension buttons in the status bar
+
+5. **Run wiRedPanda**:
+   - Press `Ctrl+Shift+P` and run **"CMake: Run Without Debugging"**
+   - Or press `F5` to run with debugging
+
+### Faster Compilation with ccache
+
+**ccache** speeds up recompilation by caching previous compilation results. Typical speedup: 5-10x for rebuilds.
+
+#### Windows (with MSVC)
+
+1. **Download ccache** from [ccache releases](https://github.com/ccache/ccache/releases)
+2. **Extract** and add to your PATH
+3. **Set environment variables**:
+
+   ```cmd
+   set CCACHE_DIR=C:\ccache
+   set CC=ccache cl
+   set CXX=ccache cl
+   ```
+
+#### Linux
+
+1. **Install ccache**:
+
+   ```sh
+   sudo apt-get install ccache
+   ```
+
+2. **Configure CMake** to use ccache:
+
+   ```sh
+   cmake -B build -G Ninja -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
+   cmake --build build
+   ```
+
+#### macOS
+
+1. **Install ccache**:
+
+   ```sh
+   brew install ccache
+   ```
+
+2. **Configure CMake** to use ccache:
+
+   ```sh
+   cmake -B build -G Ninja -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
+   cmake --build build
+   ```
+
+## Common Build Errors
+
+### All Platforms
+
+- **🔴 CMake version mismatch**  
+  Solution: Update CMake to 3.16+ or use Qt Creator's bundled CMake
+
+- **🔴 Qt modules not found**  
+  Solution: Ensure Qt Multimedia and Qt SVG modules are installed
+
+- **🔴 Compiler version too old**  
+  Solution: Update to a compiler with C++17 support (GCC 7+, Clang 5+, MSVC 2017+)
+
+## Next Steps
+
+Now that your development environment is ready:
+
+### 🚀 **Start Contributing**
+
+- 📚 **Learn Git workflows** → [Git Guide](Git-Guide.md) (essential for all contributors)
+- 🌍 **Quick contribution: Translations** → [Translation Guide](How-to-translate.md) (no coding required)
+- 🔧 **Advanced: Create custom elements** → [Element Creation Guide](How-to-create-a-new-logic-element.md)
+
+### 📖 **Deepen Your Understanding**
+
+- 🔬 **How wiRedPanda's simulation works** → [Simulation Guide](Simulation.md)
+- 🏠 **Back to overview** → [Home](Home.md)
+
+### 🆘 **Need Help?**
+
+- 🐛 **Report issues**: [GitHub Issues](https://github.com/GIBIS-UNIFESP/wiRedPanda/issues)
+- 💬 **Ask questions**: [GitHub Discussions](https://github.com/GIBIS-UNIFESP/wiRedPanda/discussions)
+
+---
+
+**Ready to contribute to wiRedPanda?** Your development environment is set up and ready to go! 🚀
+
+---
+
+*Made with ❤️ by the wiRedPanda Community*  
+*Licensed under GPL-3.0 | © 2025 GIBIS-UNIFESP*

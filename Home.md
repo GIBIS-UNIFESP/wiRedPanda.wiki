@@ -1,88 +1,196 @@
-![wiRedPanda Logo](https://github.com/GIBIS-UNIFESP/wiRedPanda/blob/master/app/resources/icons/128x128/wpanda.png)
+# Welcome to the wiRedPanda Wiki
 
-# Welcome to the wiRedPanda Wiki!
+![wiRedPanda Logo](https://raw.githubusercontent.com/GIBIS-UNIFESP/wiRedPanda/master/app/resources/icons/128x128/wpanda.png)
 
-Not sure where to start? We've got you covered! Explore the topics below to dive into the world of logic circuits with wiRedPanda:  
+**wiRedPanda** is a free, open-source digital logic circuit simulator that makes learning and teaching digital circuits fun and accessible. Whether you're a student, educator, or hobbyist, wiRedPanda provides an intuitive environment to design, simulate, and understand digital logic circuits.
 
-- [Learning Path](#learning-path)  
-- [Project Ideas](#project-ideas)  
-- [Sharing Projects](#sharing-projects)  
-- [Contributing](#contributing)  
+## Quick Start
 
----
+### 🎓 **For Users & Learners**
+
+- 🚀 **New to wiRedPanda?** → [Download and Installation](https://github.com/GIBIS-UNIFESP/wiRedPanda/releases)
+- 🎯 **Learning digital logic?** → [Learning Path](#learning-path)
+- 🔬 **Understanding how simulation works?** → [Simulation Guide](Simulation.md)
+
+### 🤝 **For Contributors**
+
+- 🌍 **Help with translations** (no coding required) → [Translation Guide](How-to-translate.md)  
+- 👨‍💻 **Code contributions** (beginner-friendly) → [Development Setup](How-to-setup-environment.md)
+- 🔧 **Advanced development** (custom elements) → [Element Creation Guide](How-to-create-a-new-logic-element.md)
+- 📚 **Git workflows** (essential for contributors) → [Git Guide](Git-Guide.md)
+
+## Features
+
+✨ **What makes wiRedPanda special:**
+
+- **Intuitive Interface**: Drag-and-drop circuit design with real-time simulation
+- **Educational Focus**: Perfect for learning digital logic fundamentals
+- **Cross-Platform**: Available on Windows, Linux, and macOS
+- **Open Source**: Free forever, with community-driven development
+- **Multilingual**: Available in multiple languages
+- **Extensive Library**: Logic gates, flip-flops, displays, and more
 
 ## Learning Path
 
-New to logic circuits? Here's a simple roadmap to guide your learning journey:  
+New to digital logic? Follow this structured approach to master the fundamentals:
 
-**Binary Logic ➡️ Combinational Circuits ➡️ Sequential Circuits**  
+### 🎯 Phase 1: Binary Logic Fundamentals
 
-### Binary Logic  
-Learn the fundamentals:  
-- Number systems: Decimal, Hexadecimal, Binary, Octal  
-- Special codes: BCD (Binary-Coded Decimal), Gray Code, Floating-point Binaries  
-- Boolean Algebra and Truth Tables  
-- Arithmetic operations: Addition, Subtraction, Multiplication, Division  
-- Building blocks: Adders  
+**Estimated Duration:** 2-3 weeks
 
-### Combinational Circuits  
-Understand the basics of combining logic:  
-- Multiplexers and Demultiplexers  
-- Enablers  
-- Encoders and Decoders  
+Master the building blocks of digital systems:
 
-### Sequential Circuits  
-Explore circuits that rely on memory:  
-- Memory basics: Latches and Flip-Flops  
-  - Key elements: D-Latch, SR-Latch, JK-Flip-Flop  
-- Registers and Counters  
+- **Number Systems**: Binary, Decimal, Hexadecimal, Octal conversions
+- **Boolean Algebra**: Logic operations, truth tables, De Morgan's laws
+- **Basic Gates**: AND, OR, NOT, NAND, NOR, XOR
+- **Binary Arithmetic**: Addition, subtraction, two's complement
+
+**Practice Projects**: Build basic gates, create truth tables
+
+### 🎯 Phase 2: Combinational Logic
+
+**Estimated Duration:** 3-4 weeks
+
+Learn circuits without memory:
+
+- **Multi-level Logic**: Combining gates for complex functions
+- **Multiplexers & Demultiplexers**: Data routing and selection
+- **Encoders & Decoders**: Data conversion circuits
+- **Adders & Subtractors**: Arithmetic circuit design
+
+**Practice Projects**: Full adder, 4-bit calculator, BCD decoder
+
+### 🎯 Phase 3: Sequential Logic
+
+**Estimated Duration:** 4-5 weeks
+
+Explore circuits with memory and timing:
+
+- **Latches & Flip-Flops**: SR, D, JK, T flip-flops
+- **Registers**: Data storage and shift operations  
+- **Counters**: Up/down, binary, BCD counters
+- **State Machines**: Finite state machine design
+
+**Practice Projects**: Digital clock, sequence detector, traffic light controller
+
+## Project Gallery
+
+Get inspired by these project ideas, organized by difficulty:
+
+### 🟢 Beginner Projects
+
+- **Half/Full Adder** - Learn basic arithmetic circuits
+- **3-input Majority Gate** - Practice Boolean logic
+- **7-Segment Display Driver** - Connect logic to visual output
+- **Simple Calculator** - 2-bit addition with display
+
+### 🟡 Intermediate Projects
+
+- **BCD to 7-Segment Decoder** - Number system conversion
+- **4-bit Binary Counter** - Sequential logic with clock
+- **Multiplexed Display** - Time-sharing techniques
+- **Simple ALU** - Basic arithmetic and logic unit
+
+### 🔴 Advanced Projects
+
+- **Digital Clock** - Complete timing system
+- **Memory System** - RAM/ROM implementation
+- **CPU Components** - Instruction decoder, register file
+- **Communication Protocols** - UART, SPI simulation
+
+## Getting Help
+
+Need assistance? Here are your resources:
+
+- 📖 **Documentation**: Browse the wiki pages for detailed guides
+- 🐛 **Bug Reports**: [Report issues](https://github.com/GIBIS-UNIFESP/wiRedPanda/issues) on GitHub
+- 💬 **Discussions**: [Join the community](https://github.com/GIBIS-UNIFESP/wiRedPanda/discussions)
+- 📧 **Contact**: Reach out to the development team
+
+### 🔧 **Common Issues & Quick Fixes**
+
+#### Installation Problems
+
+- **Qt version conflicts** → Use Qt6 for latest features, Qt5 for compatibility
+- **Missing dependencies** → Follow platform-specific setup in [Development Setup](How-to-setup-environment.md)
+- **Build errors** → Ensure CMake and compiler versions match requirements
+
+#### Usage Issues
+
+- **Circuit not simulating** → Check for unconnected inputs or invalid elements
+- **Unexpected behavior** → Review [Simulation Guide](Simulation.md) for timing and feedback concepts
+- **Translation problems** → Visit [Translation Guide](How-to-translate.md) for Weblate usage
+
+#### Contribution Challenges
+
+- **Git conflicts** → Check [Git Guide](Git-Guide.md) for conflict resolution
+- **Code not compiling** → Verify environment setup and dependencies
+- **Pull request feedback** → Join [discussions](https://github.com/GIBIS-UNIFESP/wiRedPanda/discussions) for guidance
+
+## Contributing to wiRedPanda
+
+Join our community and help make wiRedPanda even better:
+
+### 🧑‍💻 Code Contributions
+
+- **Setup**: Follow our [development environment guide](How-to-setup-environment.md)
+- **Guidelines**: Check coding standards and contribution workflow
+- **Areas**: UI improvements, new elements, performance optimizations
+- **Process**: Fork → Develop → Test → Pull Request
+
+### 🌍 Translations
+
+- **Weblate**: Use our [web-based translation platform](How-to-translate.md)
+- **Languages**: Help us reach more students worldwide
+- **Process**: No technical skills required, just language fluency
+
+### 📝 Documentation
+
+- **Wiki**: Improve tutorials, add examples, fix typos
+- **Tutorials**: Create learning materials and project guides
+- **Videos**: Educational content and feature demonstrations
+
+### 🎨 Design & UX
+
+- **Icons**: Design new element icons and UI improvements
+- **Themes**: Create new visual themes
+- **Usability**: Suggest and implement UX improvements
+
+### 📢 Spread the Word
+
+- **Star the Project**: Give us a ⭐ on GitHub to show your support
+- **Share wiRedPanda**: Tell friends, classmates, and colleagues about this tool
+- **Social Media**: Share your projects and help us reach more learners
 
 ---
 
-## Project Ideas  
+## Community Showcase
 
-Start building and reinforcing your knowledge with these project suggestions:  
+Share your amazing wiRedPanda projects with the community!
 
-### Beginner  
-- Full Adder  
-- 3-bit Calculator  
-- Multiplexer  
-
-### Intermediate  
-- Binary to BCD Converter (with display)  
-- Octal to Binary Decoder  
-
-### Advanced  
-- 8-bit Reverse Counter  
+> **Want to feature your project here?**
+> Create a discussion in our [Cool Projects](https://github.com/GIBIS-UNIFESP/wiRedPanda/discussions/categories/cool-projects) section with:
+>
+> - Project name and description
+> - Screenshot or demo
+> - .panda file for others to explore
+> - Learning objectives (for educational projects)
 
 ---
 
-## Sharing Projects  
+## Stay Connected
 
-Created something awesome using wiRedPanda? Share it with us! Your project could inspire others to explore the fascinating world of logic circuits. Here's an example to guide you:  
-
-> **Project Name**: Super Mega Cool Logic Circuit 💡  
-> **Description**: The *crème de la crème* learning tool for logic circuits!  
-> **GitHub Repository**: [Clone it here!](https://github.com/GIBIS-UNIFESP/wiRedPanda)  
-> **Creators**: The wiRedPanda Team  
-
-Show off your creativity and help us spread the word about this fun and engaging learning tool!
+- 🌟 **GitHub**: [Star the repository](https://github.com/GIBIS-UNIFESP/wiRedPanda)
+- 📢 **Releases**: [Get the latest version](https://github.com/GIBIS-UNIFESP/wiRedPanda/releases)
+- 💬 **Community**: [Join discussions](https://github.com/GIBIS-UNIFESP/wiRedPanda/discussions)
 
 ---
 
-## Contributing  
+**Ready to dive into digital logic?** Download wiRedPanda and start building circuits today! 🚀
 
-Want to contribute to wiRedPanda? Here's how you can help:  
-
-1. **Code Contributions**:  
-   - If you're skilled in C++ and Qt, fork the repository and submit a pull request. Be sure to include a clear message explaining your changes.  
-
-2. **Feature Requests**:  
-   - Got an idea for a new feature? Share it on our [Ideas page](https://github.com/GIBIS-UNIFESP/wiRedPanda/discussions/categories/ideas).  
-
-3. **Spread the Word**:  
-   - Like what you see? Give us a ⭐ and share wiRedPanda with your friends. Every star and share helps us bring logic circuit learning to more people!  
+*With wiRedPanda, digital circuits are no longer intimidating—they're exciting, educational, and fun!*
 
 ---
 
-With wiRedPanda, logic circuits are no longer intimidating—they're exciting and fun. Start your journey today! 🚀
+*Made with ❤️ by the wiRedPanda Community*  
+*Licensed under GPL-3.0 | © 2025 GIBIS-UNIFESP*
