@@ -1,121 +1,120 @@
-## Categorias de Branches
+## Branch Categories
 
-### 🎯 Branches Principais de Desenvolvimento
+### 🎯 Main Development Branches
 
-| Branch | Status | Propósito |
-|--------|--------|-----------|
-| `origin/master` | **ESTÁVEL** | Branch principal de produção; versões estáveis e ponto de integração para código de produção |
-| `origin/mcp` | **ATIVO** | Branch atual de desenvolvimento; trabalho ativo na refatoração de IC e organização de testes |
-| `origin/dev` | **DESATUALIZADO** | Branch histórico de desenvolvimento; parece supersedido pelo branch mcp |
-
----
-
-### 🔧 Branches de Desenvolvimento de Funcionalidades
-
-#### Exportação/Geração de Código Arduino
-
-| Branch | Propósito |
-|--------|-----------|
-| `origin/arduino` | Desenvolvimento original da funcionalidade de exportação para Arduino |
-| `origin/arduino2` | Iteração 2 do conversor Arduino com suporte melhorado a elementos |
-| `origin/arduino4` | Iteração 4 com melhorias de ordenação |
-| `origin/arduino5` | Reescrita maior do mecanismo de geração de código |
-| `origin/arduino6` | Última/mais avançada implementação de geração Arduino |
-| `origin/arduino_claude` | Melhorias assistidas por Claude com detecção de bordas |
-
-#### Simulação e Timing
-
-| Branch | Propósito |
-|--------|-----------|
-| `origin/simulation` | Melhorias de simulação; foco em saída limpa e testes |
-| `origin/temporal_simulation2` | Melhorias de exibição de simulação temporal/timing |
-
-#### Funcionalidades IC (Circuito Integrado)
-
-| Branch | Propósito |
-|--------|-----------|
-| `origin/global_ic` | Desenvolvimento da funcionalidade de tratamento de IC global |
-| `origin/global_ic2` | Iteração 2 de IC global |
-| `origin/global_ic3` | Iteração 3 de IC global |
-| `origin/ic3_global` | Abordagem alternativa de refatoração de IC global |
-
-#### Funcionalidades Wireless/Comunicação
-
-| Branch | Propósito |
-|--------|-----------|
-| `origin/wireless_nodes` | Funcionalidade inicial de rede wireless |
-| `origin/wireless_nodes2` | Iteração 2 com melhorias de UI |
-| `origin/wireless_nodes3` | Adições de documentação Claude |
-| `origin/wireless_nodes4` | Correção para propagação de sinal wireless |
-| `origin/wireless_nodes7` | Última iteração corrigindo comportamento de morphing |
-
-#### Exportação Verilog
-
-| Branch | Propósito |
-|--------|-----------|
-| `origin/verilog` | Desenvolvimento de funcionalidade de exportação Verilog |
-| `origin/verilog_claude` | Trabalho em progresso de exportação Verilog assistido por Claude |
-
-#### Outras Funcionalidades
-
-| Branch | Propósito |
-|--------|-----------|
-| `origin/undo_redo` | Melhorias de funcionalidade desfazer/refazer |
-| `origin/fuzzing` | Melhorias em fuzzing e testes de segurança |
+| Branch | Status | Purpose |
+|--------|--------|---------|
+| `origin/master` | **STABLE** | Main production branch; stable releases and integration point for production code |
+| `origin/dev` | **TESTING** | Development branch for testing new features before merging to master |
 
 ---
 
-### 📊 Branches de Qualidade de Código e Testes
+### 🔧 Feature Development Branches
 
-| Branch | Propósito |
-|--------|-----------|
-| `origin/coverage` | Análise de cobertura de código e melhorias |
-| `origin/coverage2` | Iteração 2 de testes de cobertura |
-| `origin/coverage3` | Iteração 3 de testes de cobertura |
+#### Arduino Code Export/Generation
+
+| Branch | Purpose |
+|--------|---------|
+| `origin/arduino` | Original Arduino export functionality development |
+| `origin/arduino2` | Arduino converter iteration 2 with improved element support |
+| `origin/arduino4` | Iteration 4 with sorting improvements |
+| `origin/arduino5` | Major rewrite of code generation mechanism |
+| `origin/arduino6` | Latest/most advanced Arduino code generation implementation |
+| `origin/arduino_claude` | Claude-assisted improvements with edge detection |
+
+#### Simulation and Timing
+
+| Branch | Purpose |
+|--------|---------|
+| `origin/simulation` | Simulation improvements; focus on clean output and testing |
+| `origin/temporal_simulation2` | Temporal/timing simulation display improvements |
+
+#### IC (Integrated Circuit) Features
+
+| Branch | Purpose |
+|--------|---------|
+| `origin/global_ic` | Global IC handling functionality development |
+| `origin/global_ic2` | Global IC iteration 2 |
+| `origin/global_ic3` | Global IC iteration 3 |
+| `origin/ic3_global` | Alternative approach to global IC refactoring |
+
+#### Wireless/Communication Features
+
+| Branch | Purpose |
+|--------|---------|
+| `origin/wireless_nodes` | Initial wireless network functionality |
+| `origin/wireless_nodes2` | Iteration 2 with UI improvements |
+| `origin/wireless_nodes3` | Claude documentation additions |
+| `origin/wireless_nodes4` | Wireless signal propagation fix |
+| `origin/wireless_nodes7` | Latest iteration fixing morphing behavior |
+
+#### Verilog Export
+
+| Branch | Purpose |
+|--------|---------|
+| `origin/verilog` | Verilog export functionality development |
+| `origin/verilog_claude` | Work in progress for Claude-assisted Verilog export |
+
+#### Other Features
+
+| Branch | Purpose |
+|--------|---------|
+| `origin/undo_redo` | Undo/redo functionality improvements |
+| `origin/fuzzing` | Fuzzing and security testing improvements |
 
 ---
 
-### 📚 Branches de Documentação e Planejamento
+### 📊 Code Quality and Testing Branches
 
-| Branch | Propósito |
-|--------|-----------|
-| `origin/documentation` | Manutenção de tradução e documentação |
-| `origin/claude_plans` | Documentação de planejamento estratégico |
-| `origin/contributing.md` | Diretrizes de contribuição e documentação de fluxo de trabalho |
-
----
-
-### 🚀 Branches Fixos de Produção e Deployment
-
-| Branch | Propósito |
-|--------|-----------|
-| `origin/site` | Pipeline de deployment do site - branch fixo para produção |
-| `origin/wasm` | Pipeline de deployment de WebAssembly - branch fixo para produção |
+| Branch | Purpose |
+|--------|---------|
+| `origin/coverage` | Code coverage analysis and improvements |
+| `origin/coverage2` | Code coverage testing iteration 2 |
+| `origin/coverage3` | Code coverage testing iteration 3 |
 
 ---
 
-### 🏗️ Infraestrutura de Deployment e Build
+### 📚 Documentation and Planning Branches
 
-| Branch | Propósito |
-|--------|-----------|
-| `origin/release` | Branch de lançamento para builds de produção |
-
----
-
-### 🤖 Automação (Dependabot)
-
-| Branch | Propósito |
-|--------|-----------|
-| `origin/dependabot/github_actions/actions/checkout-6` | Atualização automática de dependência para ação checkout |
-| `origin/dependabot/github_actions/actions/upload-artifact-6` | Atualização automática de dependência para ação upload-artifact |
+| Branch | Purpose |
+|--------|---------|
+| `origin/documentation` | Translation and documentation maintenance |
+| `origin/claude_plans` | Strategic planning documentation |
+| `origin/contributing.md` | Contribution guidelines and workflow documentation |
 
 ---
 
-### 🗑️ Branches Desativos/Abandonados (Inativos 1+ anos)
+### 🚀 Fixed Production and Deployment Branches
+
+| Branch | Purpose |
+|--------|---------|
+| `origin/site` | Website deployment pipeline - fixed production branch |
+| `origin/wasm` | WebAssembly deployment pipeline - fixed production branch |
+
+---
+
+### 🏗️ Deployment and Build Infrastructure
+
+| Branch | Purpose |
+|--------|---------|
+| `origin/release` | Release branch for production builds |
+
+---
+
+### 🤖 Automation (Dependabot)
+
+| Branch | Purpose |
+|--------|---------|
+| `origin/dependabot/github_actions/actions/checkout-6` | Automated dependency update for checkout action |
+| `origin/dependabot/github_actions/actions/upload-artifact-6` | Automated dependency update for upload-artifact action |
+
+---
+
+### 🗑️ Inactive/Abandoned Branches (Inactive 1+ years)
 
 | Branch | Status |
 |--------|--------|
-| `origin/frog` | **ABANDONADO** - Sem desenvolvimento ativo |
-| `origin/temp` | **DESATUALIZADO** - Pasta de trabalho temporária |
-| `origin/temp2` | **DESATUALIZADO** - Pasta de trabalho temporária |
-| `origin/temp3` | **DESATUALIZADO** - Trabalho temporário antigo |
+| `origin/frog` | **ABANDONED** - No active development |
+| `origin/temp` | **OUTDATED** - Temporary work folder |
+| `origin/temp2` | **OUTDATED** - Temporary work folder |
+| `origin/temp3` | **OUTDATED** - Old temporary work |
