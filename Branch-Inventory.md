@@ -39,6 +39,7 @@
 
 | Branch | Purpose |
 |--------|---------|
+| `origin/tests` | Test suite expansion and testing improvements |
 | `origin/undo_redo` | Undo/redo functionality improvements |
 | `origin/fuzzing` | Fuzzing and security testing improvements |
 | `origin/arquivos_nomes_iguais` | File naming handling improvements |
