@@ -45,14 +45,6 @@
 
 ---
 
-### 📚 Documentation and Planning Branches
-
-| Branch | Purpose |
-|--------|---------|
-| `origin/claude_plans` | Strategic planning documentation |
-
----
-
 ### 🚀 Fixed Production and Deployment Branches
 
 | Branch | Purpose |
