@@ -5,29 +5,10 @@
 | Branch | Status | Purpose |
 |--------|--------|---------|
 | `origin/master` | **STABLE** | Main production branch; stable releases and integration point for production code |
-| `origin/dev` | **TESTING** | Development branch for testing new features before merging to master |
 
 ---
 
 ### 🔧 Feature Development Branches
-
-#### Arduino Code Export/Generation
-
-| Branch | Purpose |
-|--------|---------|
-| `origin/arduino` | Original Arduino export functionality development |
-| `origin/arduino2` | Arduino converter iteration 2 with improved element support |
-| `origin/arduino4` | Iteration 4 with sorting improvements |
-| `origin/arduino5` | Major rewrite of code generation mechanism |
-| `origin/arduino6` | Latest/most advanced Arduino code generation implementation |
-| `origin/arduino_claude` | Claude-assisted improvements with edge detection |
-
-#### Simulation and Timing
-
-| Branch | Purpose |
-|--------|---------|
-| `origin/simulation` | Simulation improvements; focus on clean output and testing |
-| `origin/temporal_simulation2` | Temporal/timing simulation display improvements |
 
 #### IC (Integrated Circuit) Features
 
@@ -48,12 +29,11 @@
 | `origin/wireless_nodes4` | Wireless signal propagation fix |
 | `origin/wireless_nodes7` | Latest iteration fixing morphing behavior |
 
-#### Verilog Export
+#### Timing and Simulation
 
 | Branch | Purpose |
 |--------|---------|
-| `origin/verilog` | Verilog export functionality development |
-| `origin/verilog_claude` | Work in progress for Claude-assisted Verilog export |
+| `origin/temporal_simulation2` | Temporal/timing simulation display improvements |
 
 #### Other Features
 
@@ -61,16 +41,7 @@
 |--------|---------|
 | `origin/undo_redo` | Undo/redo functionality improvements |
 | `origin/fuzzing` | Fuzzing and security testing improvements |
-
----
-
-### 📊 Code Quality and Testing Branches
-
-| Branch | Purpose |
-|--------|---------|
-| `origin/coverage` | Code coverage analysis and improvements |
-| `origin/coverage2` | Code coverage testing iteration 2 |
-| `origin/coverage3` | Code coverage testing iteration 3 |
+| `origin/arquivos_nomes_iguais` | File naming handling improvements |
 
 ---
 
@@ -78,9 +49,7 @@
 
 | Branch | Purpose |
 |--------|---------|
-| `origin/documentation` | Translation and documentation maintenance |
 | `origin/claude_plans` | Strategic planning documentation |
-| `origin/contributing.md` | Contribution guidelines and workflow documentation |
 
 ---
 
@@ -93,14 +62,6 @@
 
 ---
 
-### 🏗️ Deployment and Build Infrastructure
-
-| Branch | Purpose |
-|--------|---------|
-| `origin/release` | Release branch for production builds |
-
----
-
 ### 🤖 Automation (Dependabot)
 
 | Branch | Purpose |
@@ -110,11 +71,10 @@
 
 ---
 
-### 🗑️ Inactive/Abandoned Branches (Inactive 1+ years)
+### 🗑️ Temporary/Outdated Branches
 
 | Branch | Status |
 |--------|--------|
-| `origin/frog` | **ABANDONED** - No active development |
 | `origin/temp` | **OUTDATED** - Temporary work folder |
 | `origin/temp2` | **OUTDATED** - Temporary work folder |
 | `origin/temp3` | **OUTDATED** - Old temporary work |
