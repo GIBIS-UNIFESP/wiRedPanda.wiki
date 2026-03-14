@@ -20,7 +20,7 @@
 
 | Branch | Purpose |
 |--------|---------|
-| `origin/tests` | Test suite and testing improvements (renamed from tests2) |
+| `origin/tests` | Test suite and testing improvements |
 | `origin/fuzzing` | Fuzzing and security testing improvements |
 | `origin/arquivos_nomes_iguais` | File naming handling improvements |
 
