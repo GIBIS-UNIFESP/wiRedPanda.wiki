@@ -1,5 +1,3 @@
-# How to Translate
-
 Help make wiRedPanda accessible to users worldwide by contributing translations!
 
 ## Quick Start
@@ -62,8 +60,8 @@ Help make wiRedPanda accessible to users worldwide by contributing translations!
 
 ### Windows Instructions
 
-1. Open **Qt 6.x terminal** from the Start menu (do not use **Qt 5**, as it will lead to problems).
-2. If using **Qt 6.x (MSVC 2022 64-bit)**:
+1. Open **Qt 6 terminal** from the Start menu.
+2. If using **Qt 6 (MSVC 2022 64-bit)**:
    - If you have **Visual Studio** installed, run: `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat`
    - If you only installed the **command-line compiler**, run: `C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat`
 3. Navigate to the `wiRedPanda` source code folder:
@@ -94,7 +92,7 @@ Help make wiRedPanda accessible to users worldwide by contributing translations!
    - macOS: Run `linguist` or find in Qt installation
 
 3. **Load translation files**:
-   - Open `.ts` files from `app/resources/translations/`
+   - Open `.ts` files from `App/Resources/Translations/`
    - ⚠️ Do NOT edit `wpanda_en.ts` (reference file only)
    - 💡 Open multiple `.ts` files simultaneously for easier cross-referencing
 
@@ -118,7 +116,7 @@ Help make wiRedPanda accessible to users worldwide by contributing translations!
 
 7. **Test your translations**:
    - Run wiRedPanda
-   - Change language in Settings
+   - Change language via the **Language** menu in the menu bar
    - Verify translations appear correctly
 
 8. **Submit your work**:
@@ -130,7 +128,7 @@ Help make wiRedPanda accessible to users worldwide by contributing translations!
 ## Testing Your Translations
 
 1. **Build wiRedPanda** with your translations
-2. **Change language** in Settings → Language
+2. **Change language** via the **Language** menu in the menu bar
 3. **Check for**:
    - Text overflow or truncation
    - Correct context and meaning
@@ -168,7 +166,3 @@ Congratulations on contributing to wiRedPanda's internationalization! 🌍
 
 **Thank you for making wiRedPanda accessible to more people around the world!** 🙏
 
----
-
-*Made with ❤️ by the wiRedPanda Community*  
-*Licensed under GPL-3.0 | © 2025 GIBIS-UNIFESP*

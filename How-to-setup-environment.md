@@ -1,5 +1,3 @@
-# How to Setup Environment
-
 Complete guide to setting up your wiRedPanda development environment on Windows, Linux, or macOS.
 
 **Estimated Setup Time:** 30-45 minutes  
@@ -12,12 +10,11 @@ Complete guide to setting up your wiRedPanda development environment on Windows,
 - **OS:** Windows 10/11, Ubuntu 20.04+, macOS 10.15+
 - **RAM:** 4 GB (8 GB recommended)
 - **Storage:** 3 GB free space
-- **Compiler:** C++17 support required
+- **Compiler:** C++20 support required (GCC 10+, Clang 10+, MSVC 2019 16.10+)
 
 ### Supported Qt Versions
 
-- **Qt 5.15.2** - Stable, recommended for production
-- **Qt 6.2+** - Latest features, recommended for development
+- **Qt 6.2+** - Required for development and production
 
 ## Windows Installation Guide
 
@@ -33,10 +30,9 @@ Complete guide to setting up your wiRedPanda development environment on Windows,
    - **wiRedPanda** also compiles with **GCC/Clang** but on Windows the **Microsoft compiler (MSVC)** is 6x faster.
    ⚠️ **Important:** On Windows, avoid deep folder paths (>260 characters). Clone wiRedPanda close to the root (e.g., `C:\Dev\wiRedPanda`).
 
-4. **Install Qt** from the [Qt open source installer](https://www.qt.io/download-qt-installer-oss).
+4. **Install Qt 6** from the [Qt open source installer](https://www.qt.io/download-qt-installer-oss).
 
-   - **For Qt5**: Check the **"Archive"** filter, then select **"MSVC 2019 32-bit"** under **Qt 5.15.2**.
-   - **For Qt6**: Use the latest version available, select **"MSVC 2022 64-bit"**, and in **"Additional Libraries"**, select **"Qt Multimedia"**.
+   - Use the latest Qt 6 version available, select **"MSVC 2022 64-bit"**, and in **"Additional Libraries"**, select **"Qt Multimedia"**.
 
 5. **Clone the repository** to your computer.
 
@@ -75,18 +71,10 @@ Complete guide to setting up your wiRedPanda development environment on Windows,
    sudo apt-get install build-essential
    ```
 
-3. **Install Qt**:
-
-   - **For Qt5**:
+3. **Install Qt 6**:
 
      ```sh
-     sudo apt-get install qtbase5-dev qtmultimedia5-dev libqt5svg5-dev
-     ```
-
-   - **For Qt6**:
-
-     ```sh
-     sudo apt-get install qt6-base-dev qt6-multimedia-dev qt6-svg-dev
+     sudo apt-get install qt6-base-dev qt6-multimedia-dev libqt6svg6-dev
      ```
 
 4. **Clone the repository** to your computer:
@@ -103,7 +91,7 @@ Complete guide to setting up your wiRedPanda development environment on Windows,
 
 ### Linux Troubleshooting
 
-- **Qt version conflicts:** Use `qtchooser` to select the correct Qt version
+- **Qt version conflicts:** Ensure Qt 6.2+ is installed and no conflicting Qt5 is in PATH
 - **Missing dependencies:** Run `sudo apt-get install cmake` if CMake is missing
 - **Permission denied:** Ensure you have write permissions in the clone directory
 
@@ -121,15 +109,7 @@ Complete guide to setting up your wiRedPanda development environment on Windows,
    xcode-select --install
    ```
 
-3. **Install Qt**:
-
-   - **For Qt5**:
-
-     ```sh
-     brew install qt@5
-     ```
-
-   - **For Qt6**:
+3. **Install Qt 6**:
 
      ```sh
      brew install qt
@@ -150,27 +130,61 @@ Complete guide to setting up your wiRedPanda development environment on Windows,
 ### macOS Troubleshooting
 
 - **Code signing issues:** Disable code signing in project settings for local development
-- **Qt not found:** Add Qt to PATH: `export PATH="/usr/local/opt/qt/bin:$PATH"`
+- **Qt not found:** Add Qt to PATH: `export PATH="/usr/local/opt/qt/bin:$PATH"` (Intel) or `export PATH="/opt/homebrew/opt/qt/bin:$PATH"` (Apple Silicon)
 - **Xcode license:** Accept license with `sudo xcodebuild -license accept`
 
 ## Building from Command Line
 
-### Using CMake Directly
+### Using CMake Presets (Recommended)
 
-For all platforms, you can build without Qt Creator.
+wiRedPanda provides CMake presets for a streamlined build experience. The Ninja build system is **required**.
 
 **Prerequisites**: Install Ninja build system:
 
 - **Ubuntu/Debian**: `sudo apt install ninja-build`
-- **macOS**: `brew install ninja`  
+- **macOS**: `brew install ninja`
 - **Windows**: Download from [ninja releases](https://github.com/ninja-build/ninja/releases) or use `choco install ninja`
 
 ```bash
-# Configure and build (Qt5)
-cmake -B build -G Ninja -DCMAKE_PREFIX_PATH=/path/to/qt5
+# Configure with a preset
+cmake --preset debug          # Debug build
+cmake --preset release        # Release build
+
+# Build with a preset
+cmake --build --preset debug
+cmake --build --preset release
+
+# Run tests with a preset (parallel execution, output on failure)
+ctest --preset debug
+
+# Run the application
+./build/wiredpanda            # Linux/macOS
+.\build\wiredpanda.exe        # Windows
+```
+
+**Available presets:**
+
+| Configure Preset | Purpose |
+|-------------------|---------|
+| `debug` | Debug build with full symbols |
+| `release` | Optimized release build |
+| `relwithdebinfo` | Release with debug info |
+| `coverage` | Code coverage analysis (GCC/Clang) |
+| `asan` | Address Sanitizer |
+| `tsan` | Thread Sanitizer |
+| `ubsan` | Undefined Behavior Sanitizer |
+| `msan` | Memory Sanitizer (Clang only) |
+
+### Using CMake Directly
+
+If you prefer manual configuration:
+
+```bash
+# Configure and build (Qt auto-detected, prefers Qt6)
+cmake -B build -G Ninja
 cmake --build build
 
-# Or configure and build (Qt6)
+# Or specify Qt path explicitly
 cmake -B build -G Ninja -DCMAKE_PREFIX_PATH=/path/to/qt6
 cmake --build build
 
@@ -286,8 +300,8 @@ cmake --build build
 - **🔴 Qt modules not found**  
   Solution: Ensure Qt Multimedia and Qt SVG modules are installed
 
-- **🔴 Compiler version too old**  
-  Solution: Update to a compiler with C++17 support (GCC 7+, Clang 5+, MSVC 2017+)
+- **🔴 Compiler version too old**
+  Solution: Update to a compiler with C++20 support (GCC 10+, Clang 10+, MSVC 2019 16.10+)
 
 ## Next Steps
 
@@ -301,7 +315,10 @@ Now that your development environment is ready:
 
 ### 📖 **Deepen Your Understanding**
 
+- 📖 **Developer onboarding** → [Developer Guide](Developer-Guide.md) (learning path, starter tasks, key files)
+- 🏛️ **Codebase architecture** → [Architecture Overview](Architecture-Overview.md) (project structure, layers, core types)
 - 🔬 **How wiRedPanda's simulation works** → [Simulation Guide](Simulation.md)
+- 🧪 **Testing and CI** → [Testing and CI](Testing-and-CI.md) (writing tests, coverage, sanitizers)
 - 🏠 **Back to overview** → [Home](Home.md)
 
 ### 🆘 **Need Help?**
@@ -313,7 +330,3 @@ Now that your development environment is ready:
 
 **Ready to contribute to wiRedPanda?** Your development environment is set up and ready to go! 🚀
 
----
-
-*Made with ❤️ by the wiRedPanda Community*  
-*Licensed under GPL-3.0 | © 2025 GIBIS-UNIFESP*

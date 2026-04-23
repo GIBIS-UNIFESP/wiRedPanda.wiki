@@ -1,6 +1,4 @@
-# Welcome to the wiRedPanda Wiki
-
-![wiRedPanda Logo](https://raw.githubusercontent.com/GIBIS-UNIFESP/wiRedPanda/master/app/resources/icons/128x128/wpanda.png)
+![wiRedPanda Logo](https://raw.githubusercontent.com/GIBIS-UNIFESP/wiRedPanda/master/App/Resources/Assets/Logos/wpanda.png)
 
 **wiRedPanda** is a free, open-source digital logic circuit simulator that makes learning and teaching digital circuits fun and accessible. Whether you're a student, educator, or hobbyist, wiRedPanda provides an intuitive environment to design, simulate, and understand digital logic circuits.
 
@@ -19,6 +17,18 @@
 - 🔧 **Advanced development** (custom elements) → [Element Creation Guide](How-to-create-a-new-logic-element.md)
 - 📚 **Git workflows** (essential for contributors) → [Git Guide](Git-Guide.md)
 
+### 🏗️ **Developer Documentation**
+
+For developers working on the wiRedPanda codebase:
+
+- 📖 **Start here** → [Developer Guide](Developer-Guide.md) (learning path, starter tasks, tips)
+- 🏛️ **Codebase architecture** → [Architecture Overview](Architecture-Overview.md) (project structure, layers, core types)
+- 🔌 **The element system** → [Element System](Element-System.md) (class hierarchy, factory, registration, catalog)
+- ⚡ **Simulation internals** → [Simulation Engine Internals](Simulation-Engine-Internals.md) (four-state logic, topological sorting)
+- 🖼️ **Scene, ports, and UI** → [Scene and UI](Scene-and-UI.md) (connections, undo/redo, workspace)
+- 💾 **File formats and export** → [File Format and Code Generation](File-Format-and-Code-Generation.md) (`.panda`, Arduino, SystemVerilog)
+- 🧪 **Testing and CI/CD** → [Testing and CI](Testing-and-CI.md) (test framework, coverage, GitHub Actions)
+
 ## Features
 
 ✨ **What makes wiRedPanda special:**
@@ -28,7 +38,12 @@
 - **Cross-Platform**: Available on Windows, Linux, and macOS
 - **Open Source**: Free forever, with community-driven development
 - **Multilingual**: Available in multiple languages
-- **Extensive Library**: Logic gates, flip-flops, displays, and more
+- **Extensive Library**: Logic gates, flip-flops, displays, variable-size Mux/Demux, and more
+- **Code Generation**: Export circuits to Arduino C++ and SystemVerilog with hierarchical IC support
+- **Embedded ICs**: Create self-contained sub-circuits stored inline — no external files needed
+- **Wireless Nodes**: Connect distant circuit parts wirelessly using Tx/Rx node pairs
+- **Auto-Migration**: Automatic file format upgrades with versioned backups
+- **Auto-Update**: Built-in update notifications via GitHub Releases
 
 ## Learning Path
 
@@ -111,7 +126,7 @@ Need assistance? Here are your resources:
 
 #### Installation Problems
 
-- **Qt version conflicts** → Use Qt6 for latest features, Qt5 for compatibility
+- **Qt version conflicts** → Qt 6.2+ is required; ensure no conflicting Qt5 installations
 - **Missing dependencies** → Follow platform-specific setup in [Development Setup](How-to-setup-environment.md)
 - **Build errors** → Ensure CMake and compiler versions match requirements
 
@@ -183,6 +198,7 @@ Share your amazing wiRedPanda projects with the community!
 - 🌟 **GitHub**: [Star the repository](https://github.com/GIBIS-UNIFESP/wiRedPanda)
 - 📢 **Releases**: [Get the latest version](https://github.com/GIBIS-UNIFESP/wiRedPanda/releases)
 - 💬 **Community**: [Join discussions](https://github.com/GIBIS-UNIFESP/wiRedPanda/discussions)
+- 🌿 **Branches**: [Branch Inventory](Branch-Inventory.md) — what each active branch is for
 
 ---
 
@@ -190,7 +206,3 @@ Share your amazing wiRedPanda projects with the community!
 
 *With wiRedPanda, digital circuits are no longer intimidating—they're exciting, educational, and fun!*
 
----
-
-*Made with ❤️ by the wiRedPanda Community*  
-*Licensed under GPL-3.0 | © 2025 GIBIS-UNIFESP*

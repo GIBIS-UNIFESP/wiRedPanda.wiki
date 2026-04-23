@@ -1,5 +1,3 @@
-# How to Create a New Logic Element
-
 This guide walks you through creating a custom logic element in wiRedPanda, from design to implementation.
 
 ## Overview
@@ -33,12 +31,12 @@ Before starting, ensure you have:
 
 2. **Save the file** in **SVG** format.
 
-3. **Place the file** in the appropriate subfolder within `wiRedPanda/app/resources/`:
-   - `input/` - for input elements (switches, clocks, etc.)
-   - `output/` - for output elements (LEDs, displays, etc.)
-   - `basic/` - for basic logic gates (AND, OR, NOT, etc.)
-   - `memory/` - for memory elements (flip-flops, latches, etc.)
-   - `other/` - for miscellaneous elements
+3. **Place the file** in the appropriate subfolder within `wiRedPanda/App/Resources/Components/`:
+   - `Input/` - for input elements (switches, clocks, etc.)
+   - `Output/` - for output elements (LEDs, displays, etc.)
+   - `Logic/` - for logic gates (AND, OR, NOT, etc.)
+   - `Memory/` - for memory elements (flip-flops, latches, etc.)
+   - `Misc/` - for miscellaneous elements
 
 ## Step 2: Implement the Element Class
 
@@ -48,86 +46,67 @@ Open the **wiRedPanda** project in **Qt Creator** or your preferred IDE.
 
 ### 2.2. Create the Element Class
 
-1. **Navigate to the element folder**: Right-click on `app/element/` in the project tree.
+1. **Navigate to the element folder**: Right-click on `App/Element/GraphicElements/` in the project tree.
 
 2. **Add a new class**:
    - Select **Add New...** → **C++ Class**
-   - **Class name**: Use a descriptive name (e.g., `MyCustomGate`)
+   - **Class name**: Use a descriptive PascalCase name (e.g., `MyCustomGate`)
    - **Base class**: Typically inherit from `GraphicElement`
-   - **Header/Source filenames**: Usually auto-generated correctly
+   - **Header/Source filenames**: Use PascalCase (e.g., `MyCustomGate.h`, `MyCustomGate.cpp`)
 
 3. **Implement the class**:
-   - **Reference existing elements**: Use `and.h`/`and.cpp` as templates
+   - **Reference existing elements**: Use `And.h`/`And.cpp` as templates
    - **Key methods to implement**:
-     - Constructor: Set element properties (inputs, outputs, pixmap)
-     - `elementType()`: Return the appropriate enum value
-     - `copy()`: Create a copy of the element
+     - Constructor: Call parent with the element type
+     - `updateLogic()`: Define how inputs map to outputs
      - Any custom behavior specific to your element
 
    ```cpp
-   // Example header (mycustomgate.h)
-   #ifndef MYCUSTOMGATE_H
-   #define MYCUSTOMGATE_H
-   
-   #include "graphicelement.h"
-   
+   // Example header (MyCustomGate.h)
+   #pragma once
+
+   #include "App/Element/GraphicElement.h"
+
    class MyCustomGate : public GraphicElement {
+       Q_OBJECT
    public:
        explicit MyCustomGate(QGraphicsItem *parent = nullptr);
-       
-       // Required overrides
-       ElementType elementType() override { return ElementType::MyCustomGate; }
-       ElementGroup elementGroup() override { return ElementGroup::Gate; }
-       
-       // Optional overrides
        void updateLogic() override;
-       void save(QDataStream &stream) const override;
-       void load(QDataStream &stream, QMap<quint64, QNEPort*> &portMap, double version) override;
    };
-   
-   #endif // MYCUSTOMGATE_H
    ```
 
-### 2.3. Create the Logic Implementation
+### 2.3. Implement the Logic
 
-1. **Check existing logic classes** in `app/logicelement/` to see if you can reuse one:
-   - `LogicInput` - for input elements
-   - `LogicOutput` - for output elements  
-   - `LogicGate` - for basic gates
-   - `LogicNode` - for connection nodes
-
-2. **If you need a custom logic class**:
-   - Right-click on `app/logicelement/` → **Add New...** → **C++ Class**
-   - **Class name**: Prefix with `Logic` (e.g., `LogicMyCustomGate`)
-   - **Base class**: Usually `LogicElement`
-   - **Implement the logic**: Define how inputs map to outputs
+Each element implements `updateLogic()` directly — there is no separate "logic class". The logic lives in the element's `.cpp` file:
 
    ```cpp
-   // Example logic implementation (logicmycustomgate.cpp)
-   #include "logicmycustomgate.h"
-   
-   LogicMyCustomGate::LogicMyCustomGate(size_t inputSize, size_t outputSize)
-       : LogicElement(inputSize, outputSize) {
-       // Initialize any member variables
-   }
-   
-   void LogicMyCustomGate::updateLogic() {
+   // Example logic implementation (MyCustomGate.cpp)
+   #include "MyCustomGate.h"
+
+   MyCustomGate::MyCustomGate(QGraphicsItem *parent)
+       : GraphicElement(ElementType::MyCustomGate, parent) {}
+
+   void MyCustomGate::updateLogic() {
+       if (!simUpdateInputsAllowUnknown()) return;
+
        // Example: Implement custom logic (e.g., majority gate)
        int trueCount = 0;
-       for (size_t i = 0; i < m_inputSize; ++i) {
-           if (getInputValue(i)) {
+       for (const auto &input : simInputs()) {
+           if (input == Status::Active) {
                trueCount++;
            }
        }
-       
-       bool output = (trueCount > m_inputSize / 2);
-       setOutputValue(0, output);
+
+       const bool majority = (trueCount > simInputs().size() / 2);
+       setOutputValue(majority ? Status::Active : Status::Inactive);
    }
    ```
 
+   For details on `simUpdateInputsAllowUnknown()` vs `simUpdateInputs()` and the four-state logic system, see [Element System](Element-System.md) and [Simulation Engine Internals](Simulation-Engine-Internals.md).
+
 ### 2.4. Register the Element Type
 
-1. **Open `common/enums.h`**
+1. **Open `App/Core/Enums.h`**
 
 2. **Add your element** to the `ElementType` enum:
 
@@ -138,54 +117,57 @@ Open the **wiRedPanda** project in **Qt Creator** or your preferred IDE.
    };
    ```
 
-### 2.5. Update the Element Factory
+### 2.5. Register Element Metadata
 
-1. **Open `ElementFactory::buildLogicElement`** (`Ctrl+K` → type `: buildLogicElement`)
+wiRedPanda uses a **self-registering `ElementInfo<T>` template** system. Add a specialization in your element's `.cpp` file. This automatically registers the element with the factory and the UI palette — no manual registration needed.
 
-2. **Add a case** for your element:
-
-   ```cpp
-   case ElementType::MyCustomGate:
-       return new LogicMyCustomGate(inputSize, outputSize);
-   ```
-
-3. **Add the include** at the top of the file:
+1. **Add the `ElementInfo` specialization** in your element's `.cpp` file (above the constructor):
 
    ```cpp
-   #include "logicmycustomgate.h"
+   #include "App/Element/ElementFactory.h"
+   #include "App/Element/ElementInfo.h"
+
+   template<>
+   struct ElementInfo<MyCustomGate> {
+       static constexpr ElementConstraints constraints{
+           .type = ElementType::MyCustomGate,
+           .group = ElementGroup::Gate,
+           .minInputSize = 3, .maxInputSize = 3,
+           .minOutputSize = 1, .maxOutputSize = 1,
+           .canChangeAppearance = true,
+       };
+       static_assert(validate(constraints));
+
+       static ElementMetadata metadata() {
+           auto meta = metadataFromConstraints(constraints);
+           meta.pixmapPath = [] { return QStringLiteral(":/Components/Logic/mycustomgate.svg"); };
+           meta.titleText = QT_TRANSLATE_NOOP("MyCustomGate", "MAJORITY");
+           meta.translatedName = QT_TRANSLATE_NOOP("MyCustomGate", "MyCustomGate");
+           meta.trContext = "MyCustomGate";
+           meta.defaultAppearances = {":/Components/Logic/mycustomgate.svg"};
+           return meta;
+       }
+
+       static inline const bool registered = [] {
+           ElementMetadataRegistry::registerMetadata(metadata());
+           ElementFactory::registerCreator(constraints.type, [] { return new MyCustomGate; });
+           return true;
+       }();
+   };
    ```
 
-### 2.6. Add to the UI Menu
+   The constraints are **validated at compile time** — a misconfigured element will not compile. The element automatically appears in the UI palette under the group specified (e.g., `ElementGroup::Gate`).
 
-1. **Open `MainWindow::populateLeftMenu`** (`Ctrl+K` → type `: populateLeftMenu`)
+### 2.6. Add Image to Resources
 
-2. **Add your element** to the appropriate menu section:
+Open `App/Resources/Components/Components.qrc` and add your SVG path inside the appropriate comment section:
 
-   ```cpp
-   // Add to the appropriate category
-   addElementToMenu(ElementType::MyCustomGate, tr("My Custom Gate"), "MyCustomGate");
-   ```
+```xml
+<!-- Logic Gates -->
+<file>Logic/mycustomgate.svg</file>
+```
 
-### 2.7. Add Image to Resources
-
-1. **Find the appropriate `.qrc` file** in the same folder where you saved your SVG image.
-
-2. **Open the .qrc file** in Qt Creator (right-click → **Open in Editor**).
-
-3. **Add your image**:
-   - Click **Add Files**
-   - Select your SVG file
-   - Ensure the path is correct
-
-### 2.8. Register with Qt's Meta System
-
-1. **Open `registertypes.cpp`**
-
-2. **Add your element** to the registration list:
-
-   ```cpp
-   qRegisterMetaType<MyCustomGate*>();
-   ```
+The `.qrc` files are plain XML — edit them directly. No Qt Creator GUI step required.
 
 ## Step 3: Build and Test
 
@@ -236,7 +218,7 @@ Open the **wiRedPanda** project in **Qt Creator** or your preferred IDE.
 
 1. **Add tooltips** and help text in your element constructor.
 
-2. **Write unit tests** if applicable (see existing tests in `test/` folder).
+2. **Write unit tests** if applicable (see existing tests in `Tests/` folder).
 
 3. **Update documentation** if your element introduces new concepts.
 
@@ -244,21 +226,21 @@ Open the **wiRedPanda** project in **Qt Creator** or your preferred IDE.
 
 ### 🔴 Element not appearing in menu
 
-- ✔️ Verify element added to `populateLeftMenu`
+- ✔️ Check that the `ElementInfo<YourElement>` specialization is defined with the `registered` static variable
 - ✔️ Check ElementType enum value is unique
-- ✔️ Ensure correct category placement
+- ✔️ Ensure `ElementGroup` is set correctly (determines which palette tab it appears in)
 
 ### 🔴 Build errors
 
-- ✔️ Verify all header includes are present
-- ✔️ Check class registration in `registertypes.cpp`
-- ✔️ Ensure CMakeLists.txt includes new files
+- ✔️ Verify all header includes are present (use full paths from project root, e.g., `#include "App/Element/GraphicElement.h"`)
+- ✔️ Check that `ElementInfo<YourElement>` metadata specialization is defined
+- ✔️ Ensure `CMakeSources.cmake` includes new files (in alphabetical order)
 
 ### 🔴 Logic not working
 
-- ✔️ Debug `LogicElement::updateLogic()` implementation
-- ✔️ Verify factory instantiation in `buildLogicElement`
-- ✔️ Check input/output port configuration
+- ✔️ Debug your `updateLogic()` implementation
+- ✔️ Verify `simUpdateInputsAllowUnknown()` or `simUpdateInputs()` is called first
+- ✔️ Check input/output port configuration in `ElementConstraints`
 
 ### 🔴 Image not loading
 
@@ -304,7 +286,10 @@ Congratulations on creating a new wiRedPanda element! 🎉
 
 ### 🔬 **Advanced Topics**
 
+- 🔌 **Element system internals** → [Element System](Element-System.md) (class hierarchy, factory, registration pattern, constraints)
 - 🎛️ **Understanding simulation internals** → [Simulation Guide](Simulation.md) (deep-dive into how your element works)
+- ⚡ **Simulation code details** → [Simulation Engine Internals](Simulation-Engine-Internals.md) (four-state logic, `updateLogic()` strategies)
+- 🧪 **Testing your element** → [Testing and CI](Testing-and-CI.md) (CircuitBuilder, test utilities)
 - 🔧 **Create more complex elements** with multiple outputs or special behaviors
 - 🎨 **Design element families** with consistent visual themes
 
@@ -323,7 +308,3 @@ Congratulations on creating a new wiRedPanda element! 🎉
 
 **You've just made wiRedPanda more powerful for everyone!** Thank you for contributing! 🙏
 
----
-
-*Made with ❤️ by the wiRedPanda Community*  
-*Licensed under GPL-3.0 | © 2025 GIBIS-UNIFESP*

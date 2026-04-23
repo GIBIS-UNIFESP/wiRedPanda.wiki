@@ -1,5 +1,3 @@
-# Git Guide for wiRedPanda Contributors
-
 This guide covers essential Git workflows and advanced techniques for contributing to wiRedPanda. Whether you're new to Git or looking to refine your skills, this guide will help you contribute effectively.
 
 ## Table of Contents
@@ -79,31 +77,28 @@ git push origin your-branch-name
 git pull upstream master
 ```
 
-## Git Flow Workflow
+## Branching Workflow
 
-wiRedPanda uses a **Git Flow** branching model for organized development.
+wiRedPanda uses a simple branching model: **`master`** is the main branch, and all work happens on feature branches created from it.
 
 ### Branch Types
 
-- **`master`**: Production-ready code, stable releases
-- **`develop`**: Integration branch for features, latest development
-- **`feature/*`**: New features or enhancements
-- **`hotfix/*`**: Critical bug fixes for production
-- **`release/*`**: Preparing new releases
+- **`master`**: Main branch, always stable
+- **Feature branches**: Created from `master` for new features, bug fixes, or improvements
 
 ### Feature Development Workflow
 
-1. **Start from develop**:
+1. **Start from master**:
 
    ```bash
-   git checkout develop
-   git pull upstream develop
+   git checkout master
+   git pull upstream master
    ```
 
 2. **Create feature branch**:
 
    ```bash
-   git checkout -b feature/your-feature-name
+   git checkout -b feat/your-feature-name
    ```
 
 3. **Work on your feature**:
@@ -111,51 +106,25 @@ wiRedPanda uses a **Git Flow** branching model for organized development.
    ```bash
    # Make changes
    git add .
-   git commit -m "Add new logic gate implementation"
+   git commit -m "feat: add new logic gate implementation"
    
    # Continue development
    git add .
-   git commit -m "Add unit tests for new gate"
+   git commit -m "test: add unit tests for new gate"
    ```
 
-4. **Keep up with develop** (periodically):
+4. **Keep up with master** (periodically):
 
    ```bash
    git fetch upstream
-   git rebase upstream/develop
+   git rebase upstream/master
    ```
 
 5. **Push and create Pull Request**:
 
    ```bash
-   git push origin feature/your-feature-name
-   # Create PR on GitHub: feature/your-feature-name → develop
-   ```
-
-### Hotfix Workflow
-
-For critical bugs that need immediate fixes:
-
-1. **Create hotfix from master**:
-
-   ```bash
-   git checkout master
-   git pull upstream master
-   git checkout -b hotfix/critical-bug-fix
-   ```
-
-2. **Fix the issue**:
-
-   ```bash
-   git add .
-   git commit -m "Fix critical memory leak in simulation"
-   ```
-
-3. **Create PR to master**:
-
-   ```bash
-   git push origin hotfix/critical-bug-fix
-   # Create PR: hotfix/critical-bug-fix → master
+   git push origin feat/your-feature-name
+   # Create PR on GitHub: feat/your-feature-name → master
    ```
 
 ## Interactive Rebase
@@ -173,8 +142,8 @@ Interactive rebase lets you clean up commit history before merging. Use it to:
 # Rebase last 3 commits
 git rebase -i HEAD~3
 
-# Rebase since branching from develop
-git rebase -i develop
+# Rebase since branching from master
+git rebase -i master
 ```
 
 ### Rebase Commands
@@ -307,7 +276,7 @@ if [ $? -ne 0 ]; then
 fi
 
 # Run your specific test
-./wiRedPanda --test-feature
+./build/wiredpanda --test-feature
 if [ $? -eq 0 ]; then
     exit 0    # Good commit
 else
@@ -391,39 +360,39 @@ git revert -m 1 merge-commit-hash
 Follow the [Conventional Commits](https://www.conventionalcommits.org/) format:
 
 ```text
-type(scope): description
+type: description
 
 [optional body]
-
-[optional footer(s)]
 ```
 
 **Examples:**
 
 ```text
-feat(simulation): add iterative convergence for feedback loops
-fix(ui): resolve memory leak in graphics rendering
-docs(wiki): update installation guide for Qt6
-test(logic): add unit tests for AND gate behavior
+feat: add iterative convergence for feedback loops
+fix: resolve memory leak in graphics rendering
+docs: update installation guide for Qt6
+test: add unit tests for AND gate behavior
 ```
 
 **Types:**
 
-- `feat`: New features
-- `fix`: Bug fixes  
-- `docs`: Documentation changes
-- `test`: Adding/updating tests
-- `refactor`: Code refactoring
-- `style`: Code formatting
-- `ci`: CI/CD changes
+| Prefix      | Use                                           |
+|-------------|-----------------------------------------------|
+| `feat:`     | New feature                                   |
+| `fix:`      | Bug fix                                       |
+| `refactor:` | Refactoring without behavior change           |
+| `docs:`     | Documentation changes                         |
+| `test:`     | Adding or fixing tests                        |
+| `perf:`     | Performance improvement                       |
+| `chore:`    | Maintenance tasks (CI, dependencies, etc.)    |
 
 ### Branch Naming
 
 ```text
-feature/description-of-feature
-hotfix/critical-bug-description  
-release/v2.2.0
+feat/description-of-feature
+fix/critical-bug-description
 docs/update-installation-guide
+test/add-missing-gate-tests
 ```
 
 ### Before Pushing
@@ -437,11 +406,13 @@ docs/update-installation-guide
 2. **Run tests** (if available):
 
    ```bash
-   # Build and test
-   cmake -B build -G Ninja
-   cmake --build build
-   ./build/wiredpanda-test  # Linux/macOS
-   .\build\wiredpanda-test.exe  # Windows
+   # Build and test using CMake presets
+   cmake --preset debug
+   cmake --build --preset debug
+   ctest --preset debug
+
+   # Or run a specific test class
+   ./build/test_wiredpanda TestClassName
    ```
 
 3. **Check commit history**:
@@ -564,7 +535,9 @@ You're now equipped with powerful Git skills for contributing to wiRedPanda! �
 
 ### 📚 **Deepen Your Understanding**
 
+- 📖 **Developer onboarding** → [Developer Guide](Developer-Guide.md) (learning path, starter tasks, tips)
 - 🔬 **Learn how wiRedPanda works internally** → [Simulation Guide](Simulation.md)
+- 🏛️ **Codebase architecture** → [Architecture Overview](Architecture-Overview.md)
 - 🏠 **Explore all contribution opportunities** → [Home](Home.md)
 
 ### 🤝 **Join the Community**
@@ -585,7 +558,3 @@ You're now equipped with powerful Git skills for contributing to wiRedPanda! �
 
 **You're ready to collaborate and contribute effectively!** Welcome to the wiRedPanda development community! 🙏
 
----
-
-*Made with ❤️ by the wiRedPanda Community*  
-*Licensed under GPL-3.0 | © 2025 GIBIS-UNIFESP*

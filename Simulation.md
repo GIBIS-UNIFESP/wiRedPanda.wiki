@@ -1,5 +1,3 @@
-# Digital Circuit Simulation Guide
-
 This guide explains how wiRedPanda brings your digital circuits to life through simulation, covering both user-friendly explanations and technical implementation details.
 
 ## Quick Reference
@@ -9,7 +7,7 @@ This guide explains how wiRedPanda brings your digital circuits to life through 
 - 🎯 **Model:** Hybrid (immediate propagation + tick-based)
 - ⏱️ **Update Rate:** 1ms intervals
 - 🔄 **Feedback Handling:** Selective iterative convergence (max 10 iterations)
-- 📊 **Logic States:** Three-state (Invalid, Inactive, Active)
+- 📊 **Logic States:** Four-state (Unknown, Inactive, Active, Error)
 - 🏭 **Best For:** Educational use, learning digital logic
 
 ## Why This Matters to You
@@ -62,29 +60,36 @@ graph TB
   - Memory elements maintain state between ticks
   - Proper handling of setup/hold timing relationships
 
-- **Logic States**: **Three-state logic** with precise semantics
+- **Logic States**: **Four-state logic** with precise semantics
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Invalid
+    [*] --> Unknown
     [*] --> Inactive
     [*] --> Active
+    [*] --> Error
     
-    Invalid : -1 (Unconnected/Error)
+    Unknown : -1 (Unconnected/Floating)
     Inactive : 0 (Logic Low)
     Active : 1 (Logic High)
+    Error : 2 (Bus Conflict)
     
-    Invalid --> Inactive : Connection established
-    Invalid --> Active : Connection established
+    Unknown --> Inactive : Connection established
+    Unknown --> Active : Connection established
     Inactive --> Active : Signal change
     Active --> Inactive : Signal change
-    Inactive --> Invalid : Connection lost
-    Active --> Invalid : Connection lost
+    Inactive --> Unknown : Connection lost
+    Active --> Unknown : Connection lost
+    Inactive --> Error : Bus conflict
+    Active --> Error : Bus conflict
 ```
 
-  - **Invalid (-1)**: Unconnected inputs, error conditions
+  - **Unknown (-1)**: Unconnected inputs, floating signals
   - **Inactive (0)**: Logic low, false
   - **Active (1)**: Logic high, true
+  - **Error (2)**: Bus conflict, indeterminate
+
+  For code-level details on how these states interact (domination rules, strict vs. permissive input modes), see [Simulation Engine Internals](Simulation-Engine-Internals.md).
 
 ### Cross-Coupling and Feedback Handling
 
@@ -92,32 +97,30 @@ wiRedPanda includes **sophisticated feedback loop handling** with selective iter
 
 #### Feedback Loop Detection Algorithm
 
+wiRedPanda uses **Tarjan's Strongly Connected Components (SCC) algorithm** to identify all feedback loops in the circuit:
+
 ```mermaid
 flowchart TD
-    A[Start Circuit Analysis] --> B[Initialize DFS Stack]
-    B --> C[Select Next Element]
-    C --> D{Element in Stack?}
-    D -->|Yes| E[Mark as Feedback Loop]
-    D -->|No| F[Add to Stack]
-    F --> G[Process Dependencies]
-    G --> H{More Dependencies?}
-    H -->|Yes| C
-    H -->|No| I[Remove from Stack]
-    I --> J{More Elements?}
-    J -->|Yes| C
-    J -->|No| K[Analysis Complete]
-    E --> L[Flag inFeedbackLoop]
-    L --> K
-    
+    A[Start Circuit Analysis] --> B[Initialize Tarjan's SCC]
+    B --> C[Iterative DFS with index/lowlink]
+    C --> D{Back edge found?}
+    D -->|Yes| E[SCC detected — mark all members]
+    D -->|No| F[Continue DFS traversal]
+    F --> G{More elements?}
+    G -->|Yes| C
+    G -->|No| H[Analysis Complete]
+    E --> I[Flag inFeedbackLoop for SCC members]
+    I --> H
+
     style E fill:#ffebee
-    style L fill:#ffebee
-    style K fill:#e8f5e8
+    style I fill:#ffebee
+    style H fill:#e8f5e8
 ```
 
-- **Depth-first search** with cycle detection during circuit initialization
-- **Stack-based detection**: Elements already in processing stack indicate feedback loops
-- **Automatic flagging**: Elements in cycles are marked with `inFeedbackLoop()` flag
-- **Priority-aware**: Feedback elements get special priority handling to break circular dependencies
+- **Tarjan's iterative SCC algorithm** identifies all strongly connected components (cycles) in the circuit graph
+- **Automatic flagging**: Every element belonging to an SCC of size > 1 is added to the simulation's internal feedback node set
+- **Priority calculation**: Iterative DFS assigns priorities based on longest path to sink, with feedback nodes receiving lower priority so they are processed later with fresh input values
+- **Template-based implementation**: The algorithm is implemented as reusable templates in `Priorities.h`, decoupled from specific element types
 
 #### Iterative Convergence Process
 
@@ -200,9 +203,9 @@ The simulation model continues to evolve based on educational needs and user fee
 During initialization, wiRedPanda performs comprehensive circuit analysis:
 
 1. **Element Collection**: Gathers all logic elements, connections, and I/O components
-2. **Priority Calculation**: Uses depth-first search to assign processing priorities
-3. **Feedback Detection**: Identifies circular dependencies using stack-based cycle detection
-4. **Mapping Creation**: Builds optimized data structures for simulation execution
+2. **Feedback Detection**: Identifies all strongly connected components using Tarjan's iterative SCC algorithm
+3. **Priority Calculation**: Uses iterative DFS to assign processing priorities (longest path to sink + 1), with feedback-aware cycle breaking
+4. **Mapping Creation**: Builds optimized data structures with direct port-to-logic linking for simulation execution
 
 ### Simulation Loop Structure
 
@@ -723,6 +726,8 @@ Now that you understand how wiRedPanda's simulation works:
 
 ### 🛠️ **For Contributors**
 
+- 📖 **Developer onboarding** → [Developer Guide](Developer-Guide.md) (learning path, starter tasks, tips)
+- ⚡ **Simulation code internals** → [Simulation Engine Internals](Simulation-Engine-Internals.md) (StatusOps, topological sorting, wiring)
 - 🔧 **Create custom elements** → [Element Creation Guide](How-to-create-a-new-logic-element.md)
 - 👨‍💻 **Contribute to codebase** → [Development Setup](How-to-setup-environment.md)  
 - 📚 **Use Git effectively** → [Git Guide](Git-Guide.md)
@@ -741,7 +746,3 @@ Now that you understand how wiRedPanda's simulation works:
 
 **Understanding simulation makes you a more effective wiRedPanda user and contributor!** 🚀
 
----
-
-*Made with ❤️ by the wiRedPanda Community*  
-*Licensed under GPL-3.0 | © 2025 GIBIS-UNIFESP*
