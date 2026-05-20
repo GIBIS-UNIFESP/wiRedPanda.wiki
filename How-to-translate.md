@@ -83,7 +83,7 @@ Help make wiRedPanda accessible to users worldwide by contributing translations!
 1. **Update translation files** from source code:
 
    ```bash
-   cmake --build build --target lupdate
+   cmake --build build --target update_translations
    ```
 
 2. **Open Qt Linguist**:
@@ -111,7 +111,7 @@ Help make wiRedPanda accessible to users worldwide by contributing translations!
 6. **Clean up obsolete strings**:
 
    ```bash
-   cmake --build build --target lupdate
+   cmake --build build --target update_translations
    ```
 
 7. **Test your translations**:
