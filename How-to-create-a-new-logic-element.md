@@ -1,3 +1,5 @@
+# Element Creation Guide
+
 This guide walks you through creating a custom logic element in wiRedPanda, from design to implementation.
 
 ## Overview
@@ -308,4 +310,3 @@ Congratulations on creating a new wiRedPanda element! 🎉
 ---
 
 **You've just made wiRedPanda more powerful for everyone!** Thank you for contributing! 🙏
-

@@ -1,3 +1,5 @@
+# Testing and CI
+
 This page covers wiRedPanda's test framework, how to write and run tests, coverage analysis, sanitizers, and the CI/CD pipelines.
 
 ---
@@ -6,7 +8,7 @@ This page covers wiRedPanda's test framework, how to write and run tests, covera
 
 wiRedPanda has a comprehensive test suite with **192 test classes**. All tests compile into a single binary: `build/test_wiredpanda`. Each test class is a `QObject` with private slots as test methods.
 
-```
+```text
 Tests/
 ├── Unit/                      # Individual unit tests
 │   ├── CodeGen/               #   Code generation tests
@@ -101,17 +103,17 @@ bool result = TestUtils::inputStatus(&led);  // false (1 AND 0 = 0)
 
 **Useful helpers:**
 
-| Function                                        | Purpose                                  |
-|-------------------------------------------------|------------------------------------------|
-| `TestUtils::createWorkspace()`                  | Create a `std::unique_ptr<WorkSpace>` with an initialized scene |
-| `TestUtils::setMultiBitInput(switches, int)`    | Decompose an integer into bits           |
-| `TestUtils::readMultiBitOutput<T>(elms, port)`  | Combine multiple outputs into an integer |
-| `TestUtils::clockCycle(sim, clk)`               | Full clock pulse: LOW -> HIGH -> LOW     |
-| `TestUtils::clockToggle(sim, clk)`              | Single clock edge toggle                 |
-| `TestUtils::inputStatus(elm, port = 0)`         | Read a port's input status as bool       |
-| `TestUtils::outputStatus(elm, port = 0)`        | Read a port's output status as bool      |
-| `TestUtils::countConnections(scene)`            | Count `Connection` items in a scene      |
-| `TestUtils::sceneConnections(scene)`            | List all `Connection` items in a scene   |
+| Function                                       | Purpose                                                         |
+|------------------------------------------------|-----------------------------------------------------------------|
+| `TestUtils::createWorkspace()`                 | Create a `std::unique_ptr<WorkSpace>` with an initialized scene |
+| `TestUtils::setMultiBitInput(switches, int)`   | Decompose an integer into bits                                  |
+| `TestUtils::readMultiBitOutput<T>(elms, port)` | Combine multiple outputs into an integer                        |
+| `TestUtils::clockCycle(sim, clk)`              | Full clock pulse: LOW -> HIGH -> LOW                            |
+| `TestUtils::clockToggle(sim, clk)`             | Single clock edge toggle                                        |
+| `TestUtils::inputStatus(elm, port = 0)`        | Read a port's input status as bool                              |
+| `TestUtils::outputStatus(elm, port = 0)`       | Read a port's output status as bool                             |
+| `TestUtils::countConnections(scene)`           | Count `Connection` items in a scene                             |
+| `TestUtils::sceneConnections(scene)`           | List all `Connection` items in a scene                          |
 
 > **Note**: `getInputStatus`/`getOutputStatus` were renamed to `inputStatus`/`outputStatus` (and
 > `createSwitches`/`setInputValues` were removed) in a project-wide cleanup that dropped the
@@ -125,6 +127,7 @@ bool result = TestUtils::inputStatus(&led);  // false (1 AND 0 = 0)
 Here is a complete, minimal test for an AND gate:
 
 **`Tests/Unit/Elements/TestMyGate.h`**:
+
 ```cpp
 #pragma once
 #include <QObject>
@@ -137,6 +140,7 @@ private slots:
 ```
 
 **`Tests/Unit/Elements/TestMyGate.cpp`**:
+
 ```cpp
 #include "TestMyGate.h"
 #include "Tests/Common/TestUtils.h"
@@ -227,6 +231,7 @@ void TestMyFlipFlop::testDFlipFlop()
 ### Step 1: Create the Test Files
 
 **`Tests/Unit/Elements/TestMyElement.h`**:
+
 ```cpp
 #pragma once
 #include <QObject>
@@ -240,6 +245,7 @@ private slots:
 ```
 
 **`Tests/Unit/Elements/TestMyElement.cpp`**:
+
 ```cpp
 #include "TestMyElement.h"
 #include "Tests/Common/TestUtils.h"
@@ -320,6 +326,7 @@ ctest --preset debug --verbose
 > **Important**: Always run tests from the project root directory. Never `cd build/`.
 
 **Conventions:**
+
 - One test file per class being tested
 - Method names start with `test`
 - Use `QVERIFY(condition)` for boolean assertions
@@ -418,16 +425,16 @@ The project uses **GitHub Actions** for continuous integration:
 
 ### Other Workflows
 
-| Workflow             | Purpose                                |
-|-----------------------|----------------------------------------|
-| `codeql.yml`          | Code security analysis (CodeQL)        |
-| `coverage.yml`        | Code coverage tracking; uploads to Codecov |
-| `sanitizers.yml`      | Runs the ASan/TSan/UBSan/MSan presets as their own dedicated CI job |
-| `lint.yml`            | Lints the Python trees (`MCP/Client/`, `Scripts/`, test fixture generators) with ruff/pylint/pyrefly/vulture, plus `actionlint` for the workflow YAML itself |
-| `fresh-deps.yml`      | Builds from a clean distro image using only the apt packages `BUILD.md` documents, to catch package drift and keep the CMake version floor honest |
-| `aur-publish.yml`     | Publishes the Arch Linux AUR package (`Packaging/AUR/`) |
-| `translate.yml`       | Translation management                 |
-| `wasm.yml`             | WebAssembly build                      |
+| Workflow          | Purpose                                                                                                                                                      |
+|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `codeql.yml`      | Code security analysis (CodeQL)                                                                                                                              |
+| `coverage.yml`    | Code coverage tracking; uploads to Codecov                                                                                                                   |
+| `sanitizers.yml`  | Runs the ASan/TSan/UBSan/MSan presets as their own dedicated CI job                                                                                          |
+| `lint.yml`        | Lints the Python trees (`MCP/Client/`, `Scripts/`, test fixture generators) with ruff/pylint/pyrefly/vulture, plus `actionlint` for the workflow YAML itself |
+| `fresh-deps.yml`  | Builds from a clean distro image using only the apt packages `BUILD.md` documents, to catch package drift and keep the CMake version floor honest            |
+| `aur-publish.yml` | Publishes the Arch Linux AUR package (`Packaging/AUR/`)                                                                                                      |
+| `translate.yml`   | Translation management                                                                                                                                       |
+| `wasm.yml`        | WebAssembly build                                                                                                                                            |
 
 ---
 
@@ -437,4 +444,3 @@ The project uses **GitHub Actions** for continuous integration:
 - [Simulation Engine Internals](Simulation-Engine-Internals.md) — Simulation behavior under test
 - [Developer Guide](Developer-Guide.md) — Tips, common pitfalls, and starter tasks
 - [Development Setup](How-to-setup-environment.md) — Setting up the build environment
-

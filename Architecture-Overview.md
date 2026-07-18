@@ -1,10 +1,12 @@
+# Architecture Overview
+
 This page covers the project structure, architectural layers, module dependencies, and the core infrastructure of wiRedPanda.
 
 ---
 
 ## Project Structure
 
-```
+```text
 wiRedPanda/
 ├── App/                                    # All application source code
 │   ├── Main.cpp                            #   Entry point
@@ -182,21 +184,21 @@ cmake --build --preset debug
 ctest --preset debug
 ```
 
-| Preset           | Purpose                                           |
-|------------------|---------------------------------------------------|
-| `debug`          | Development with debug symbols                    |
-| `release`        | Optimized build for distribution                  |
-| `relwithdebinfo` | Release with symbols (deploy with Sentry)         |
-| `coverage`       | Code coverage instrumentation                     |
-| `asan`           | Address Sanitizer (invalid memory access)         |
-| `tsan`           | Thread Sanitizer (data races)                     |
-| `msan`           | Memory Sanitizer (Clang only, uninitialized mem)  |
-| `ubsan`          | Undefined Behavior Sanitizer                      |
-| `macos-universal`| Release build with universal x86_64+arm64 macOS binaries (Darwin only) |
-| `fuzzer`         | Clang libFuzzer harnesses + ASan + UBSan (see [Testing and CI](Testing-and-CI.md)) |
-| `fuzzer-coverage`| Source-based coverage report over the fuzz corpus, no sanitizers |
-| `sentry-crashpad`| RelWithDebInfo build with the Sentry crashpad backend |
-| `sentry-breakpad`| RelWithDebInfo build with the Sentry breakpad backend (Darwin only) |
+| Preset            | Purpose                                                                            |
+|-------------------|------------------------------------------------------------------------------------|
+| `debug`           | Development with debug symbols                                                     |
+| `release`         | Optimized build for distribution                                                   |
+| `relwithdebinfo`  | Release with symbols (deploy with Sentry)                                          |
+| `coverage`        | Code coverage instrumentation                                                      |
+| `asan`            | Address Sanitizer (invalid memory access)                                          |
+| `tsan`            | Thread Sanitizer (data races)                                                      |
+| `msan`            | Memory Sanitizer (Clang only, uninitialized mem)                                   |
+| `ubsan`           | Undefined Behavior Sanitizer                                                       |
+| `macos-universal` | Release build with universal x86_64+arm64 macOS binaries (Darwin only)             |
+| `fuzzer`          | Clang libFuzzer harnesses + ASan + UBSan (see [Testing and CI](Testing-and-CI.md)) |
+| `fuzzer-coverage` | Source-based coverage report over the fuzz corpus, no sanitizers                   |
+| `sentry-crashpad` | RelWithDebInfo build with the Sentry crashpad backend                              |
+| `sentry-breakpad` | RelWithDebInfo build with the Sentry breakpad backend (Darwin only)                |
 
 ### Incremental Builds and Cache
 
@@ -213,7 +215,7 @@ ctest --preset debug
 
 The application follows a layered architecture:
 
-```
+```text
 ┌─────────────────────────────────────┐
 │           UI Layer (App/UI/)        │  MainWindow, dialogs, toolbars
 ├─────────────────────────────────────┤
@@ -232,7 +234,7 @@ The application follows a layered architecture:
 
 ### Module Dependency Diagram
 
-```
+```text
                     ┌──────────────┐
                     │   Main.cpp   │
                     └──────┬───────┘
@@ -294,6 +296,7 @@ This 4-state system (inspired by VHDL's `std_logic`) is central to the entire si
 #### `ElementType`
 
 Each element type has a unique numeric identifier. Examples:
+
 - `And = 5`, `Or = 6`, `Not = 4`
 - `DFlipFlop = 17`, `JKFlipFlop = 18`
 - `Led = 3`, `Display7 = 14`
@@ -303,6 +306,7 @@ Each element type has a unique numeric identifier. Examples:
 #### `ElementGroup`
 
 Groups elements in the UI palette:
+
 - `Gate` (logic gates), `Memory` (flip-flops and latches)
 - `Input`, `Output`, `StaticInput` (VCC/GND)
 - `Mux`, `IC`, `Other`
@@ -314,6 +318,7 @@ Wireless node modes: `None` (default), `Tx` (transmitter), or `Rx` (receiver).
 ### Settings
 
 `App/Core/Settings.cpp/h` wraps Qt's `QSettings` to persist user preferences:
+
 - Window and splitter geometry/state, including minimap position/size and visibility
 - Selected language
 - Theme
@@ -325,6 +330,7 @@ Wireless node modes: `None` (default), `Tx` (transmitter), or `Rx` (receiver).
 ### Themes
 
 `App/Core/ThemeManager.cpp/h` manages the UI themes:
+
 - **Light**: light theme
 - **Dark**: dark theme
 - **System**: automatically follows the OS theme
@@ -339,4 +345,3 @@ OS theme changes are detected in real time by connecting to Qt's cross-platform 
 - [Simulation Engine Internals](Simulation-Engine-Internals.md) — The simulation layer in detail
 - [Scene and UI](Scene-and-UI.md) — The scene and UI layers in detail
 - [Developer Guide](Developer-Guide.md) — Learning path, starter tasks, tips
-

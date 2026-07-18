@@ -1,3 +1,5 @@
+# Git Guide
+
 This guide covers essential Git workflows and advanced techniques for contributing to wiRedPanda. Whether you're new to Git or looking to refine your skills, this guide will help you contribute effectively.
 
 ## Table of Contents
@@ -5,7 +7,7 @@ This guide covers essential Git workflows and advanced techniques for contributi
 - [Why Git Matters](#why-git-matters-for-wiredpanda-contributors)
 - [Quick Start](#quick-start)
 - [Basic Git Workflow](#basic-git-workflow)
-- [Git Flow Workflow](#git-flow-workflow)
+- [Branching Workflow](#branching-workflow)
 - [Interactive Rebase](#interactive-rebase)
 - [Git Bisect](#git-bisect)
 - [Advanced Git Techniques](#advanced-git-techniques)
@@ -29,7 +31,7 @@ Git skills enable you to:
 ## Quick Start
 
 - 🆕 **New to Git?** → Start with [Basic Git Workflow](#basic-git-workflow)
-- 🔀 **Ready to contribute?** → Learn about [Git Flow](#git-flow-workflow)
+- 🔀 **Ready to contribute?** → Learn about [Branching Workflow](#branching-workflow)
 - 🔧 **Need to clean up commits?** → Check [Interactive Rebase](#interactive-rebase)
 - 🐛 **Hunting bugs?** → Use [Git Bisect](#git-bisect)
 
@@ -376,15 +378,15 @@ test: add unit tests for AND gate behavior
 
 **Types:**
 
-| Prefix      | Use                                           |
-|-------------|-----------------------------------------------|
-| `feat:`     | New feature                                   |
-| `fix:`      | Bug fix                                       |
-| `refactor:` | Refactoring without behavior change           |
-| `docs:`     | Documentation changes                         |
-| `test:`     | Adding or fixing tests                        |
-| `perf:`     | Performance improvement                       |
-| `chore:`    | Maintenance tasks (CI, dependencies, etc.)    |
+| Prefix      | Use                                        |
+|-------------|--------------------------------------------|
+| `feat:`     | New feature                                |
+| `fix:`      | Bug fix                                    |
+| `refactor:` | Refactoring without behavior change        |
+| `docs:`     | Documentation changes                      |
+| `test:`     | Adding or fixing tests                     |
+| `perf:`     | Performance improvement                    |
+| `chore:`    | Maintenance tasks (CI, dependencies, etc.) |
 
 ### Branch Naming
 
@@ -557,4 +559,3 @@ You're now equipped with powerful Git skills for contributing to wiRedPanda! �
 **Remember**: Git is a powerful tool—with great power comes great responsibility. Always create backups of important work and don't hesitate to ask for help when dealing with complex Git situations! 🛡️
 
 **You're ready to collaborate and contribute effectively!** Welcome to the wiRedPanda development community! 🙏
-

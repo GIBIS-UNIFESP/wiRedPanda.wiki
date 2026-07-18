@@ -1,3 +1,5 @@
+# Scene and UI
+
 This page covers the visual and interactive layers of wiRedPanda: ports and wire connections, the graphics scene with undo/redo, and the main window UI.
 
 ---
@@ -17,6 +19,7 @@ Each port carries a `Status` (the current logic value) and maintains a list of c
 `App/Wiring/Connection.h` represents a **wire** between two ports. A connection links exactly one `OutputPort` to one `InputPort`. `App/Wiring/ConnectionSerializer.cpp/h` handles its save/load.
 
 Properties:
+
 - Rendered as a Bezier curve on the QGraphicsScene
 - Color reflects the signal's logic state (dark green=0, green=1, gray=unknown, red=error) — exact shades are theme-dependent
 - Magnetic snap to nearby ports during creation
@@ -35,6 +38,7 @@ Properties:
 ### Scene (`App/Scene/Scene.cpp`)
 
 The `Scene` extends `QGraphicsScene` and owns:
+
 - A **`SceneItemRegistry`** mapping integer IDs to elements (for stable undo/redo references via `ItemWithId`).
 - The **`Simulation`** instance.
 - A **`QUndoStack`** for undo/redo.
@@ -47,28 +51,29 @@ The `Scene` extends `QGraphicsScene` and owns:
 
 All user operations are `QUndoCommand` subclasses:
 
-| Command                          | What It Does                                         |
-|----------------------------------|------------------------------------------------------|
-| `AddItemsCommand`                | Add elements and wires to the scene                  |
-| `DeleteItemsCommand`             | Remove selected items                                |
-| `MoveCommand`                    | Drag elements to new positions                       |
-| `RotateCommand`                  | Rotate elements                                      |
-| `FlipCommand`                    | Flip horizontally or vertically                      |
-| `UpdateCommand`                  | Change element properties (label, color, frequency)  |
-| `MorphCommand`                   | Change element type while preserving connections     |
-| `ChangePortSizeCommand`          | Add/remove input or output ports                     |
-| `SplitCommand`                   | Insert a junction node into a wire                   |
-| `ToggleTruthTableOutputCommand`  | Toggle a truth table output bit                      |
-| `RegisterBlobCommand`            | Register a new blob resource                         |
-| `RemoveBlobCommand`              | Remove a blob resource                               |
-| `RenameBlobCommand`              | Rename a blob resource                               |
-| `UpdateBlobCommand`              | Update an existing blob resource                     |
+| Command                         | What It Does                                        |
+|---------------------------------|-----------------------------------------------------|
+| `AddItemsCommand`               | Add elements and wires to the scene                 |
+| `DeleteItemsCommand`            | Remove selected items                               |
+| `MoveCommand`                   | Drag elements to new positions                      |
+| `RotateCommand`                 | Rotate elements                                     |
+| `FlipCommand`                   | Flip horizontally or vertically                     |
+| `UpdateCommand`                 | Change element properties (label, color, frequency) |
+| `MorphCommand`                  | Change element type while preserving connections    |
+| `ChangePortSizeCommand`         | Add/remove input or output ports                    |
+| `SplitCommand`                  | Insert a junction node into a wire                  |
+| `ToggleTruthTableOutputCommand` | Toggle a truth table output bit                     |
+| `RegisterBlobCommand`           | Register a new blob resource                        |
+| `RemoveBlobCommand`             | Remove a blob resource                              |
+| `RenameBlobCommand`             | Rename a blob resource                              |
+| `UpdateBlobCommand`             | Update an existing blob resource                    |
 
 Each command serializes enough state to fully undo and redo the operation, including saving and restoring wire connections that would otherwise be broken.
 
 The `CommandUtils` namespace provides helpers for serializing/deserializing items during undo/redo, ensuring state is preserved correctly.
 
 **Example flow:**
+
 1. User drags an AND gate onto the scene.
 2. `AddItemsCommand` is created with the element data.
 3. `redo()` adds the element to the scene.
@@ -78,6 +83,7 @@ The `CommandUtils` namespace provides helpers for serializing/deserializing item
 ### Workspace
 
 `App/Scene/Workspace.h` manages the working context:
+
 - Currently open file
 - Modification state (tracked via `QUndoStack::isClean()`)
 - Save, save-as, and open operations
@@ -90,6 +96,7 @@ The `CommandUtils` namespace provides helpers for serializing/deserializing item
 ### MainWindow
 
 `App/UI/MainWindow.h` is the main application window. It contains:
+
 - **Menu bar**: File, Edit, View, Simulation, Examples, **Learn**, Language, Help. The Learn menu holds **Exercises** and **Tours** submenus (see [Exercises and Tours](Exercises-and-Tours.md)); there is no separate top-level Translation menu — "Report Translation Error" now lives under Help.
 - **Toolbar**: New, Open, Save | Undo, Redo, Rotate, Cut, Copy, Paste, Delete | Zoom In, Zoom Out, Reset Zoom, Zoom to Fit | Play, Restart, Waveform. Undo/Redo are inserted dynamically for the active tab by `App/UI/SceneUiBinder.cpp/h`, which binds each tab's `Scene` state (undo stack, etc.) into the shared MainWindow chrome whenever the active tab changes.
 - **Element palette** (side dock): drag elements onto the scene
@@ -103,6 +110,7 @@ The `CommandUtils` namespace provides helpers for serializing/deserializing item
 ### Property Editor
 
 `App/UI/ElementEditor.h` dynamically generates the property interface based on the metadata of the selected element. For example:
+
 - A **Clock** shows a frequency slider
 - A **LED** shows a color selector
 - An **AND** gate shows an input count control
@@ -115,4 +123,3 @@ The `CommandUtils` namespace provides helpers for serializing/deserializing item
 - [Element System](Element-System.md) — The elements that populate the scene
 - [Simulation Engine Internals](Simulation-Engine-Internals.md) — How the scene coordinates with the simulation
 - [Exercises and Tours](Exercises-and-Tours.md) — The Learn menu's guided Exercises and UI Tours
-

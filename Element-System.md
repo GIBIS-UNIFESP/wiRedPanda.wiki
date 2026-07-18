@@ -1,10 +1,12 @@
+# Element System
+
 This is the most important subsystem of the project. All circuit components (logic gates, flip-flops, displays, etc.) are elements. Their code lives in `App/Element/`.
 
 ---
 
 ## Class Hierarchy
 
-```
+```text
 QGraphicsObject
   └── GraphicElement              (abstract base — all circuit components)
         ├── GraphicElementInput   (abstract — user-interactive inputs)
@@ -27,17 +29,20 @@ QGraphicsObject
 ## GraphicElement: The Base Class
 
 `App/Element/GraphicElement.h` is the abstract base class for **all** graphic elements in the circuit. It inherits from:
+
 - `QGraphicsObject`: visual representation in the Qt scene
 - `ItemWithId`: stable numeric identity (for serialization and undo/redo)
 
 Internally, `GraphicElement` delegates most of its state to four composed helper classes rather
 than owning everything directly:
+
 - `ElementAppearance` — pixmap/SVG appearance, the appearance list, and selection paint
 - `ElementOrientation` — rotation angle and flip (mirror) state
 - `ElementPorts` — the input/output port vectors and their creation/resize lifecycle
 - `ElementSimState` — per-element simulation runtime state (input/output values, connection graph)
 
 **Responsibilities:**
+
 - Port management (input and output)
 - Rendering with pixmaps/skins
 - Serialization to QDataStream (save/load)
@@ -96,25 +101,25 @@ The `ElementConstraints` are **validated at compile time** by the `constexpr val
 
 `ElementConstraints` defines the restrictions for an element:
 
-| Field           | Description                                    |
-|-----------------|------------------------------------------------|
-| `type`          | Element type (`ElementType`)                   |
-| `group`         | Palette group (`ElementGroup`)                 |
-| `minInputSize`  | Minimum number of input ports                  |
-| `maxInputSize`  | Maximum number of input ports                  |
-| `minOutputSize` | Minimum number of output ports                 |
-| `maxOutputSize` | Maximum number of output ports                 |
+| Field                 | Description                                       |
+|-----------------------|---------------------------------------------------|
+| `type`                | Element type (`ElementType`)                      |
+| `group`               | Palette group (`ElementGroup`)                    |
+| `minInputSize`        | Minimum number of input ports                     |
+| `maxInputSize`        | Maximum number of input ports                     |
+| `minOutputSize`       | Minimum number of output ports                    |
+| `maxOutputSize`       | Maximum number of output ports                    |
 | `canChangeAppearance` | Allows the user to assign a custom SVG appearance |
-| `hasColors`     | Has color option (e.g., LED)                   |
-| `hasAudio`      | Produces sound (e.g., Buzzer)                  |
-| `hasAudioBox`   | Has audio box capability (e.g., AudioBox)      |
-| `hasTrigger`    | Can be triggered via keyboard                  |
-| `hasFrequency`  | Configurable frequency (e.g., Clock)           |
-| `hasDelay`      | Has configurable delay                         |
-| `hasLabel`      | Displays a text label                          |
-| `hasTruthTable` | Based on a truth table                         |
-| `hasVolume`     | Has volume control (e.g., Buzzer, AudioBox)    |
-| `rotatesGraphic` | Can be rotated                                |
+| `hasColors`           | Has color option (e.g., LED)                      |
+| `hasAudio`            | Produces sound (e.g., Buzzer)                     |
+| `hasAudioBox`         | Has audio box capability (e.g., AudioBox)         |
+| `hasTrigger`          | Can be triggered via keyboard                     |
+| `hasFrequency`        | Configurable frequency (e.g., Clock)              |
+| `hasDelay`            | Has configurable delay                            |
+| `hasLabel`            | Displays a text label                             |
+| `hasTruthTable`       | Based on a truth table                            |
+| `hasVolume`           | Has volume control (e.g., Buzzer, AudioBox)       |
+| `rotatesGraphic`      | Can be rotated                                    |
 
 `ElementMetadata` extends this with visual information: pixmap paths, translated names, and `defaultAppearances`/`alternativeAppearances` lists.
 
@@ -126,15 +131,15 @@ The 31 concrete elements live in `App/Element/GraphicElements/`:
 
 ### Logic Gates (combinational)
 
-| Element | File       | Inputs | Description                        |
-|---------|------------|--------|------------------------------------|
-| AND     | `And.cpp`  | 2-8    | Output 1 if all inputs are 1       |
-| OR      | `Or.cpp`   | 2-8    | Output 1 if any input is 1         |
-| NOT     | `Not.cpp`  | 1      | Inverts the signal                 |
-| NAND    | `Nand.cpp` | 2-8    | Inverted AND                       |
-| NOR     | `Nor.cpp`  | 2-8    | Inverted OR                        |
-| XOR     | `Xor.cpp`  | 2-8    | Exclusive OR                       |
-| XNOR    | `Xnor.cpp` | 2-8    | Inverted exclusive OR              |
+| Element | File       | Inputs | Description                  |
+|---------|------------|--------|------------------------------|
+| AND     | `And.cpp`  | 2-8    | Output 1 if all inputs are 1 |
+| OR      | `Or.cpp`   | 2-8    | Output 1 if any input is 1   |
+| NOT     | `Not.cpp`  | 1      | Inverts the signal           |
+| NAND    | `Nand.cpp` | 2-8    | Inverted AND                 |
+| NOR     | `Nor.cpp`  | 2-8    | Inverted OR                  |
+| XOR     | `Xor.cpp`  | 2-8    | Exclusive OR                 |
+| XNOR    | `Xnor.cpp` | 2-8    | Inverted exclusive OR        |
 
 ### Sequential Elements (memory)
 
@@ -149,41 +154,41 @@ The 31 concrete elements live in `App/Element/GraphicElements/`:
 
 ### Inputs
 
-| Element     | File               | Description                             |
-|-------------|--------------------|-----------------------------------------|
-| InputButton | `InputButton.cpp`  | Momentary button (active while pressed) |
-| InputSwitch | `InputSwitch.cpp`  | Toggle switch (on/off)                  |
-| InputRotary | `InputRotary.cpp`  | Rotary switch with N positions          |
-| InputVCC    | `InputVCC.cpp`     | Constant HIGH source (1)               |
-| InputGND    | `InputGND.cpp`     | Constant LOW source (0)               |
+| Element     | File              | Description                             |
+|-------------|-------------------|-----------------------------------------|
+| InputButton | `InputButton.cpp` | Momentary button (active while pressed) |
+| InputSwitch | `InputSwitch.cpp` | Toggle switch (on/off)                  |
+| InputRotary | `InputRotary.cpp` | Rotary switch with N positions          |
+| InputVCC    | `InputVCC.cpp`    | Constant HIGH source (1)                |
+| InputGND    | `InputGND.cpp`    | Constant LOW source (0)                 |
 
 ### Outputs
 
-| Element   | File            | Description                            |
-|-----------|-----------------|----------------------------------------|
-| Led       | `Led.cpp`       | LED indicator (with color option)      |
-| Display7  | `Display7.cpp`  | 7-segment display                      |
-| Display14 | `Display14.cpp` | 14-segment display (alphanumeric)      |
-| Display16 | `Display16.cpp` | 16-segment display                     |
-| Buzzer    | `Buzzer.cpp`    | Audio buzzer with configurable freq    |
-| AudioBox  | `AudioBox.cpp`  | Audio player                           |
+| Element   | File            | Description                         |
+|-----------|-----------------|-------------------------------------|
+| Led       | `Led.cpp`       | LED indicator (with color option)   |
+| Display7  | `Display7.cpp`  | 7-segment display                   |
+| Display14 | `Display14.cpp` | 14-segment display (alphanumeric)   |
+| Display16 | `Display16.cpp` | 16-segment display                  |
+| Buzzer    | `Buzzer.cpp`    | Audio buzzer with configurable freq |
+| AudioBox  | `AudioBox.cpp`  | Audio player                        |
 
 ### Multiplexing
 
-| Element | File        | Description                              |
-|---------|-------------|------------------------------------------|
-| Mux     | `Mux.cpp`   | Multiplexer: selects 1 of N inputs       |
-| Demux   | `Demux.cpp` | Demultiplexer: routes input to 1 of N    |
+| Element | File        | Description                           |
+|---------|-------------|---------------------------------------|
+| Mux     | `Mux.cpp`   | Multiplexer: selects 1 of N inputs    |
+| Demux   | `Demux.cpp` | Demultiplexer: routes input to 1 of N |
 
 ### Utilities
 
-| Element    | File             | Description                            |
-|------------|------------------|----------------------------------------|
-| Clock      | `Clock.cpp`      | Clock generator with adjustable freq   |
-| Node       | `Node.cpp`       | Wire junction / wireless node (Tx/Rx)  |
-| Line       | `Line.cpp`       | Decorative line (no logic function)    |
-| Text       | `Text.cpp`       | Text annotation                        |
-| TruthTable | `TruthTable.cpp` | Element defined by a truth table       |
+| Element    | File             | Description                           |
+|------------|------------------|---------------------------------------|
+| Clock      | `Clock.cpp`      | Clock generator with adjustable freq  |
+| Node       | `Node.cpp`       | Wire junction / wireless node (Tx/Rx) |
+| Line       | `Line.cpp`       | Decorative line (no logic function)   |
+| Text       | `Text.cpp`       | Text annotation                       |
+| TruthTable | `TruthTable.cpp` | Element defined by a truth table      |
 
 ---
 
@@ -192,6 +197,7 @@ The 31 concrete elements live in `App/Element/GraphicElements/`:
 Here is the complete AND gate, the simplest element to understand:
 
 **`App/Element/GraphicElements/And.h`**:
+
 ```cpp
 class And : public GraphicElement {
     Q_OBJECT
@@ -202,6 +208,7 @@ public:
 ```
 
 **`App/Element/GraphicElements/And.cpp`**:
+
 ```cpp
 #include "And.h"
 
@@ -260,6 +267,7 @@ All other combinational gates (`Or`, `Not`, `Xor`, `Nand`, `Nor`, `Xnor`) follow
 Sequential elements like flip-flops store internal state and respond to clock edges:
 
 **D Flip-Flop** (`DFlipFlop.cpp`, simplified):
+
 ```cpp
 void DFlipFlop::updateLogic() {
     if (!simUpdateInputs()) return;          // Strict: needs ALL inputs valid
@@ -291,6 +299,7 @@ void DFlipFlop::updateLogic() {
 ```
 
 Key differences from combinational gates:
+
 - Uses `simUpdateInputs()` (strict) instead of `simUpdateInputsAllowUnknown()`.
 - Stores `m_simLastClk` and `m_simLastValue` across cycles for edge detection.
 - Has custom port layout via `updatePortsProperties()` (Clock pin at bottom-left, Preset at top, etc.).
@@ -367,4 +376,3 @@ ICs support **arbitrary hierarchy** — an IC can contain other ICs inside it. T
 - [Architecture Overview](Architecture-Overview.md) — Where the element layer fits in the overall architecture
 - [Simulation Engine Internals](Simulation-Engine-Internals.md) — How elements are evaluated during simulation
 - [Testing and CI](Testing-and-CI.md) — How to write tests for elements
-

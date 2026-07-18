@@ -1,3 +1,5 @@
+# Translation Guide
+
 Help make wiRedPanda accessible to users worldwide by contributing translations!
 
 ## Quick Start
@@ -171,4 +173,3 @@ Congratulations on contributing to wiRedPanda's internationalization! 🌍
 ---
 
 **Thank you for making wiRedPanda accessible to more people around the world!** 🙏
-

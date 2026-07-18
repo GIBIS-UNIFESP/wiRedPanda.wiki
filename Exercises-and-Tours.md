@@ -1,3 +1,5 @@
+# Exercises and Tours
+
 This page covers wiRedPanda's built-in guided learning content: step-by-step circuit-building **Exercises** and guided UI **Tours**, both driven by JSON content files and reachable from the **Learn** menu.
 
 ---
@@ -13,11 +15,11 @@ Both are authored as `.json` content files (not compiled into C++), driven at ru
 
 ## Engines and Overlays
 
-| Exercise system                       | Tour system                     | Shared base                     |
-|----------------------------------------|----------------------------------|----------------------------------|
-| `App/Exercise/ExerciseEngine.cpp/h`   | `App/Tour/TourEngine.cpp/h`     | `App/Core/StepEngineCore.h`     |
-| `App/Exercise/ExerciseOverlay.cpp/h`  | `App/Tour/TourOverlay.cpp/h`    | —                                |
-| `App/Exercise/ExerciseStep.h`         | `App/Tour/TourStep.h`           | —                                |
+| Exercise system                      | Tour system                  | Shared base                 |
+|--------------------------------------|------------------------------|-----------------------------|
+| `App/Exercise/ExerciseEngine.cpp/h`  | `App/Tour/TourEngine.cpp/h`  | `App/Core/StepEngineCore.h` |
+| `App/Exercise/ExerciseOverlay.cpp/h` | `App/Tour/TourOverlay.cpp/h` | —                           |
+| `App/Exercise/ExerciseStep.h`        | `App/Tour/TourStep.h`        | —                           |
 
 - The **Engine** loads a `.json` file from a Qt resource path (e.g. `:/Exercises/basic-and-gate.json`) via `loadFromResource()`, tracks the current step, and exposes signals (`stepChanged`, `exerciseCompleted`/`tourCompleted`, `retranslated`) that `MainWindow` connects to.
 - The **Overlay** is the visible in-canvas widget: for Exercises, an instruction/hint panel; for Tours, a spotlight over the target widget plus a callout with heading/body text.

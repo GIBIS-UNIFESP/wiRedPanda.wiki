@@ -1,3 +1,5 @@
+# Simulation Engine Internals
+
 This page covers the code-level implementation of wiRedPanda's simulation engine: the four-state logic system, simulation loop phases, topological sorting, wiring data structures, and feedback loop handling.
 
 For a conceptual overview of the simulation model, see the [Simulation Guide](Simulation.md).
@@ -8,12 +10,12 @@ For a conceptual overview of the simulation model, see the [Simulation Guide](Si
 
 All signals in wiRedPanda use four states, defined in `App/Core/Enums.h`:
 
-| State      | Value | Meaning                      | Visual Color |
-|------------|-------|------------------------------|--------------|
-| `Unknown`  | -1    | Not yet resolved / floating  | Gray                       |
+| State      | Value | Meaning                      | Visual Color                 |
+|------------|-------|------------------------------|------------------------------|
+| `Unknown`  | -1    | Not yet resolved / floating  | Gray                         |
 | `Inactive` | 0     | Logic LOW                    | Dark green (theme-dependent) |
-| `Active`   | 1     | Logic HIGH                   | Green (theme-dependent)    |
-| `Error`    | 2     | Bus conflict / indeterminate | Red                        |
+| `Active`   | 1     | Logic HIGH                   | Green (theme-dependent)      |
+| `Error`    | 2     | Bus conflict / indeterminate | Red                          |
 
 `App/Core/StatusOps.h` provides logic operations that respect these states with **domination rules**:
 
@@ -68,7 +70,7 @@ Before simulation starts, the engine builds a dependency graph from wire connect
 - Elements with higher priority are evaluated first (sources before sinks).
 - This guarantees that when an element's `updateLogic()` runs, all its predecessors have already been updated this cycle.
 
-```
+```text
 Input -> AND -> OR -> LED
   1st    2nd   3rd   4th
 ```
@@ -107,4 +109,3 @@ Some circuits have feedback (e.g., an SR latch where outputs feed back to inputs
 - [Simulation Guide](Simulation.md) — Conceptual overview of the simulation model
 - [Element System](Element-System.md) — How elements implement `updateLogic()`
 - [Architecture Overview](Architecture-Overview.md) — Where the simulation engine fits in the overall architecture
-

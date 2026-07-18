@@ -1,3 +1,5 @@
+# Home
+
 ![wiRedPanda Logo](https://raw.githubusercontent.com/GIBIS-UNIFESP/wiRedPanda/master/App/Resources/Assets/Logos/wpanda.png)
 
 **wiRedPanda** is a free, open-source digital logic circuit simulator that makes learning and teaching digital circuits fun and accessible. Whether you're a student, educator, or hobbyist, wiRedPanda provides an intuitive environment to design, simulate, and understand digital logic circuits.
@@ -210,4 +212,3 @@ Share your amazing wiRedPanda projects with the community!
 **Ready to dive into digital logic?** Download wiRedPanda and start building circuits today! 🚀
 
 *With wiRedPanda, digital circuits are no longer intimidating—they're exciting, educational, and fun!*
-

@@ -1,3 +1,5 @@
+# Development Setup
+
 Complete guide to setting up your wiRedPanda development environment on Windows, Linux, or macOS.
 
 **Estimated Setup Time:** 30-45 minutes  
@@ -194,21 +196,21 @@ ctest --preset debug
 
 **Available presets:**
 
-| Configure Preset | Purpose |
-|-------------------|---------|
-| `debug` | Debug build with full symbols |
-| `release` | Optimized release build |
-| `relwithdebinfo` | Release with debug info |
-| `coverage` | Code coverage analysis (GCC/Clang) |
-| `asan` | Address Sanitizer |
-| `tsan` | Thread Sanitizer |
-| `ubsan` | Undefined Behavior Sanitizer |
-| `msan` | Memory Sanitizer (Clang only) |
-| `macos-universal` | Release build with universal x86_64+arm64 macOS binaries (Darwin only) |
-| `fuzzer` | Clang libFuzzer harnesses + ASan + UBSan (see [Testing and CI](Testing-and-CI.md)) |
-| `fuzzer-coverage` | Source-based coverage report over the fuzz corpus, no sanitizers |
-| `sentry-crashpad` | RelWithDebInfo build with the Sentry crashpad backend |
-| `sentry-breakpad` | RelWithDebInfo build with the Sentry breakpad backend (Darwin only) |
+| Configure Preset  | Purpose                                                                            |
+|-------------------|------------------------------------------------------------------------------------|
+| `debug`           | Debug build with full symbols                                                      |
+| `release`         | Optimized release build                                                            |
+| `relwithdebinfo`  | Release with debug info                                                            |
+| `coverage`        | Code coverage analysis (GCC/Clang)                                                 |
+| `asan`            | Address Sanitizer                                                                  |
+| `tsan`            | Thread Sanitizer                                                                   |
+| `ubsan`           | Undefined Behavior Sanitizer                                                       |
+| `msan`            | Memory Sanitizer (Clang only)                                                      |
+| `macos-universal` | Release build with universal x86_64+arm64 macOS binaries (Darwin only)             |
+| `fuzzer`          | Clang libFuzzer harnesses + ASan + UBSan (see [Testing and CI](Testing-and-CI.md)) |
+| `fuzzer-coverage` | Source-based coverage report over the fuzz corpus, no sanitizers                   |
+| `sentry-crashpad` | RelWithDebInfo build with the Sentry crashpad backend                              |
+| `sentry-breakpad` | RelWithDebInfo build with the Sentry breakpad backend (Darwin only)                |
 
 ### Using CMake Directly
 
@@ -364,4 +366,3 @@ Now that your development environment is ready:
 ---
 
 **Ready to contribute to wiRedPanda?** Your development environment is set up and ready to go! 🚀
-

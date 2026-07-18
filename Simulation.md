@@ -1,3 +1,5 @@
+# Simulation Guide
+
 This guide explains how wiRedPanda brings your digital circuits to life through simulation, covering both user-friendly explanations and technical implementation details.
 
 ## Quick Reference
@@ -84,10 +86,10 @@ stateDiagram-v2
     Active --> Error : Bus conflict
 ```
 
-  - **Unknown (-1)**: Unconnected inputs, floating signals
-  - **Inactive (0)**: Logic low, false
-  - **Active (1)**: Logic high, true
-  - **Error (2)**: Bus conflict, indeterminate
+- **Unknown (-1)**: Unconnected inputs, floating signals
+- **Inactive (0)**: Logic low, false
+- **Active (1)**: Logic high, true
+- **Error (2)**: Bus conflict, indeterminate
 
   For code-level details on how these states interact (domination rules, strict vs. permissive input modes), see [Simulation Engine Internals](Simulation-Engine-Internals.md).
 
@@ -491,17 +493,17 @@ Sufficient for simple combinational circuits where all inputs are well-defined.
 
 #### AND Gate Truth Table
 
-| A | B | Output |
-|---|---|--------|
-| 0 | 0 | 0      |
-| 0 | 1 | 0      |
-| 0 | X | 0      |
-| 1 | 0 | 0      |
-| 1 | 1 | 1      |
-| 1 | X | X      |
-| X | 0 | 0      |
-| X | 1 | X      |
-| X | X | X      |
+| A   | B   | Output |
+|-----|-----|--------|
+| 0   | 0   | 0      |
+| 0   | 1   | 0      |
+| 0   | X   | 0      |
+| 1   | 0   | 0      |
+| 1   | 1   | 1      |
+| 1   | X   | X      |
+| X   | 0   | 0      |
+| X   | 1   | X      |
+| X   | X   | X      |
 
 ## Memory and Sequential Elements
 
@@ -528,19 +530,19 @@ Sufficient for simple combinational circuits where all inputs are well-defined.
 #### D Flip-Flop Behavior
 
 | Clock Edge | D Input | Q Output (next tick) |
-|------------|---------|---------------------|
-| Rising     | 0       | 0                   |
-| Rising     | 1       | 1                   |
-| No Edge    | X       | Q (unchanged)       |
+|------------|---------|----------------------|
+| Rising     | 0       | 0                    |
+| Rising     | 1       | 1                    |
+| No Edge    | X       | Q (unchanged)        |
 
 #### SR Latch Truth Table
 
-| S | R | Q(next)     |
-|---|---|-------------|
-| 0 | 0 | Q (hold)    |
-| 0 | 1 | 0 (reset)   |
-| 1 | 0 | 1 (set)     |
-| 1 | 1 | X (invalid) |
+| S   | R   | Q(next)     |
+|-----|-----|-------------|
+| 0   | 0   | Q (hold)    |
+| 0   | 1   | 0 (reset)   |
+| 1   | 0   | 1 (set)     |
+| 1   | 1   | X (invalid) |
 
 ## Testing and Validation
 
@@ -745,4 +747,3 @@ Now that you understand how wiRedPanda's simulation works:
 - 🏗️ **Design** educational examples showcasing simulation concepts
 
 **Understanding simulation makes you a more effective wiRedPanda user and contributor!** 🚀
-
