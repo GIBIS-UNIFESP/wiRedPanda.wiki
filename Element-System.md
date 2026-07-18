@@ -30,6 +30,13 @@ QGraphicsObject
 - `QGraphicsObject`: visual representation in the Qt scene
 - `ItemWithId`: stable numeric identity (for serialization and undo/redo)
 
+Internally, `GraphicElement` delegates most of its state to four composed helper classes rather
+than owning everything directly:
+- `ElementAppearance` — pixmap/SVG appearance, the appearance list, and selection paint
+- `ElementOrientation` — rotation angle and flip (mirror) state
+- `ElementPorts` — the input/output port vectors and their creation/resize lifecycle
+- `ElementSimState` — per-element simulation runtime state (input/output values, connection graph)
+
 **Responsibilities:**
 - Port management (input and output)
 - Rendering with pixmaps/skins
@@ -107,7 +114,7 @@ The `ElementConstraints` are **validated at compile time** by the `constexpr val
 | `hasLabel`      | Displays a text label                          |
 | `hasTruthTable` | Based on a truth table                         |
 | `hasVolume`     | Has volume control (e.g., Buzzer, AudioBox)    |
-| `rotatable`     | Can be rotated                                 |
+| `rotatesGraphic` | Can be rotated                                |
 
 `ElementMetadata` extends this with visual information: pixmap paths, translated names, and `defaultAppearances`/`alternativeAppearances` lists.
 
@@ -287,6 +294,9 @@ Key differences from combinational gates:
 - Uses `simUpdateInputs()` (strict) instead of `simUpdateInputsAllowUnknown()`.
 - Stores `m_simLastClk` and `m_simLastValue` across cycles for edge detection.
 - Has custom port layout via `updatePortsProperties()` (Clock pin at bottom-left, Preset at top, etc.).
+- When inputs go invalid, `m_simLastClk` is reset to `Status::Unknown` rather than left stale —
+  this stops recovery from fabricating a spurious rising edge if the clock happens to already be
+  high once inputs become valid again.
 
 ---
 
@@ -297,20 +307,39 @@ Input elements like `InputSwitch` are driven by user interaction, not by upstrea
 ```cpp
 // No updateLogic() — state is set by mouse events
 void InputSwitch::mousePressEvent(QGraphicsSceneMouseEvent *event) {
-    if (!m_locked && event->button() == Qt::LeftButton) {
+    if (!m_locked && (event->button() == Qt::LeftButton)) {
+        // Snapshot the pre-toggle state so the toggle can be pushed onto the undo
+        // stack as an UpdateCommand, same as any other property edit.
+        QByteArray oldData;
+        auto *scene_ = qobject_cast<Scene *>(scene());
+        if (scene_) {
+            QDataStream stream(&oldData, QIODevice::WriteOnly);
+            Serialization::writePandaHeader(stream);
+            save(stream, {.purpose = SerializationPurpose::InMemorySnapshot});
+        }
+
         setOn(!m_isOn);   // Toggle the switch
         event->accept();
+
+        if (scene_) {
+            scene_->receiveCommand(new UpdateCommand({this}, oldData, scene_));
+        }
     }
     QGraphicsItem::mousePressEvent(event);
 }
 
 // setOn(bool, int) is inherited from GraphicElementInput:
 void GraphicElementInput::setOn(const bool value, const int port) {
+    Q_UNUSED(port)
     m_isOn = value;
-    setPixmap(static_cast<int>(m_isOn));                     // Visual update
-    outputPort()->setStatus(static_cast<Status>(m_isOn));    // Electrical update
+    setPixmap(static_cast<int>(m_isOn));                      // Visual update
+    if (auto *out = outputPort()) {
+        out->setStatus(static_cast<Status>(m_isOn));          // Electrical update
+    }
 }
 ```
+
+Routing the toggle through `UpdateCommand` (rather than calling `setOn()` directly) makes it undoable and marks the tab modified — a mouse click and a property-panel edit now go through the same undo-stack path, so neither is silently lost on `Ctrl+Z`.
 
 The `Clock` element is special: it is driven by wall-clock time via `updateClock()`, comparing elapsed time against a configurable frequency interval.
 
@@ -318,10 +347,15 @@ The `Clock` element is special: it is driven by wall-clock time via `updateClock
 
 ## Integrated Circuits (ICs)
 
-The IC system allows reusing circuits as sub-components:
+The IC system allows reusing circuits as sub-components. IC support is split across several
+focused classes rather than one monolithic `IC` class:
 
-- **`IC.cpp/h`**: the element representing an IC in the scene (a "black box" with ports)
-- **`ICRegistry.cpp/h`**: central registry that monitors `.panda` files and auto-updates ICs when the file changes
+- **`IC.cpp/h`** (`App/Element/`): the element representing an IC in the scene (a "black box" with ports)
+- **`ICLoader.cpp/h`** (`App/Element/`): loads an IC's sub-circuit from an external `.panda` file or an embedded blob
+- **`ICRenderer.cpp/h`** (`App/Element/`): draws the IC's body and builds its cached pixmaps
+- **`ICSimulation.cpp/h`** (`App/Element/`): builds and runs the IC's internal simulation graph
+- **`ICPreviewPopup.cpp/h`** (`App/Element/`): frameless popup that shows a preview of an IC's internal circuit on hover
+- **`ICRegistry.cpp/h`** (`App/Scene/`): central registry that monitors `.panda` files and auto-updates ICs when the file changes — note this now lives in `App/Scene/`, not `App/Element/`
 
 ICs support **arbitrary hierarchy** — an IC can contain other ICs inside it. The tests include up to 9 levels of complexity, culminating in complete CPU implementations.
 

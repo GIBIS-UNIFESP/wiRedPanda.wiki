@@ -8,7 +8,7 @@ For build instructions, see the [Development Setup](How-to-setup-environment.md)
 |------------------|--------------------------------------|
 | Language         | C++20                                |
 | UI Framework     | Qt 6.2+                              |
-| Build System     | CMake 3.16+ with Ninja               |
+| Build System     | CMake 3.27+ with Ninja               |
 | Tests            | Qt Test Framework + CTest            |
 | CI/CD            | GitHub Actions                       |
 | Crash Reporting  | Sentry (Crashpad/Breakpad)           |
@@ -27,6 +27,7 @@ For build instructions, see the [Development Setup](How-to-setup-environment.md)
 - [Scene and UI](Scene-and-UI.md) — Ports, connections, undo/redo, workspace, MainWindow
 - [File Format and Code Generation](File-Format-and-Code-Generation.md) — `.panda` format, Arduino, SystemVerilog, BeWavedDolphin, i18n
 - [Testing and CI](Testing-and-CI.md) — Test framework, writing tests, coverage, sanitizers, GitHub Actions
+- [Exercises and Tours](Exercises-and-Tours.md) — Guided UI Tours and circuit-challenge Exercises, schema, contributor workflow
 
 ### Guides
 
@@ -158,14 +159,15 @@ Ordered by difficulty:
 | `App/Element/ElementFactory.h`      | Factory for creating elements by type                |
 | `App/Element/ElementMetadata.h`     | Element metadata (icons, names, capabilities)        |
 | `App/Element/IC.h`                  | Integrated circuit element                           |
-| `App/Element/ICRegistry.h`          | Central IC registry with file monitoring             |
+| `App/Scene/ICRegistry.h`            | Central IC registry with file monitoring             |
 | `App/Simulation/Simulation.h`       | Simulation engine and update loop                    |
 | `App/Scene/Scene.h`                 | Main graphics scene                                  |
 | `App/Scene/Commands.h`              | All undo/redo command classes                        |
 | `App/Scene/Workspace.h`             | File and workspace management                        |
-| `App/Nodes/QNEPort.h`              | Port base class                                      |
-| `App/Nodes/QNEConnection.h`        | Wire connection class                                |
+| `App/Wiring/Port.h`                 | Port base class, plus InputPort/OutputPort           |
+| `App/Wiring/Connection.h`           | Wire connection class                                |
 | `App/IO/Serialization.h`           | File format save/load                                |
+| `App/Versions.h`                    | File-format version/revision constants               |
 | `App/IO/VersionInfo.h`             | Named predicates for file-format compatibility checks |
 | `Tests/Common/TestUtils.h`         | CircuitBuilder and test helpers                      |
 | `CMakeSources.cmake`               | Source file lists (add new files here)               |

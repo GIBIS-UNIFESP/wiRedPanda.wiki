@@ -96,7 +96,7 @@ Each element stores a vector of these for its inputs. During `updateLogic()`, re
 
 Some circuits have feedback (e.g., an SR latch where outputs feed back to inputs). The engine detects these using **Tarjan's strongly connected components** algorithm:
 
-1. Any element in a cycle is marked as a **feedback node**.
+1. Any element in a cycle is marked as a **feedback node** — including a single element whose own output feeds directly back into its own input, which is technically a size-1 strongly connected component (a self-loop).
 2. Instead of a single-pass evaluation, the engine uses **iterative settling**: it runs `updateLogic()` on all elements, checks if any output changed, and repeats — up to 10 iterations or until convergence.
 3. If the circuit does not converge (e.g., a ring oscillator), a warning is emitted via the status bar.
 

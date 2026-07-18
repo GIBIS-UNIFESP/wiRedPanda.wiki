@@ -16,6 +16,36 @@ Complete guide to setting up your wiRedPanda development environment on Windows,
 
 - **Qt 6.2+** - Required for development and production
 
+## Recommended: Development Container
+
+The fastest way to get a fully-configured environment is the project's dev container — it ships
+Qt, CMake/Ninja, ccache, and every other build dependency pre-installed, so there's no manual
+per-OS setup at all.
+
+1. **Prerequisites**: install [Docker](https://www.docker.com/) and
+   [VS Code](https://code.visualstudio.com/) with the
+   [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
+2. **Clone and open**:
+
+   ```bash
+   git clone https://github.com/GIBIS-UNIFESP/wiRedPanda.git
+   cd wiRedPanda
+   code .
+   ```
+
+3. **Reopen in container**: when VS Code prompts, choose **"Reopen in Container"** (or
+   `Ctrl+Shift+P` → **"Dev Containers: Reopen in Container"**).
+4. **Build and test**:
+
+   ```bash
+   cmake --preset release
+   cmake --build --preset release
+   ctest --preset release
+   ```
+
+If you'd rather set up a native toolchain yourself (e.g. to use a different IDE, or you can't run
+Docker), follow the per-OS instructions below instead — both paths produce the same build.
+
 ## Windows Installation Guide
 
 1. **Install Git** from the [official Git website](https://git-scm.com/downloads).
@@ -174,6 +204,11 @@ ctest --preset debug
 | `tsan` | Thread Sanitizer |
 | `ubsan` | Undefined Behavior Sanitizer |
 | `msan` | Memory Sanitizer (Clang only) |
+| `macos-universal` | Release build with universal x86_64+arm64 macOS binaries (Darwin only) |
+| `fuzzer` | Clang libFuzzer harnesses + ASan + UBSan (see [Testing and CI](Testing-and-CI.md)) |
+| `fuzzer-coverage` | Source-based coverage report over the fuzz corpus, no sanitizers |
+| `sentry-crashpad` | RelWithDebInfo build with the Sentry crashpad backend |
+| `sentry-breakpad` | RelWithDebInfo build with the Sentry breakpad backend (Darwin only) |
 
 ### Using CMake Directly
 
@@ -295,7 +330,7 @@ cmake --build build
 ### All Platforms
 
 - **🔴 CMake version mismatch**  
-  Solution: Update CMake to 3.16+ or use Qt Creator's bundled CMake
+  Solution: Update CMake to 3.27+ or use Qt Creator's bundled CMake
 
 - **🔴 Qt modules not found**  
   Solution: Ensure Qt Multimedia and Qt SVG modules are installed

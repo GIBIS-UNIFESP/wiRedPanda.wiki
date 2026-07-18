@@ -118,7 +118,7 @@ flowchart TD
 ```
 
 - **Tarjan's iterative SCC algorithm** identifies all strongly connected components (cycles) in the circuit graph
-- **Automatic flagging**: Every element belonging to an SCC of size > 1 is added to the simulation's internal feedback node set
+- **Automatic flagging**: Every element belonging to an SCC of size > 1 is added to the simulation's internal feedback node set (a single element whose output feeds back into its own input also counts, even though that's technically a size-1 component)
 - **Priority calculation**: Iterative DFS assigns priorities based on longest path to sink, with feedback nodes receiving lower priority so they are processed later with fresh input values
 - **Template-based implementation**: The algorithm is implemented as reusable templates in `Priorities.h`, decoupled from specific element types
 

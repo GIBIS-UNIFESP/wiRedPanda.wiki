@@ -41,10 +41,29 @@ The file `App/IO/VersionInfo.h` tracks all format versions:
 | V_4_2   | 2024    | TruthTable output data stored in file             |
 | V_4_5   | 2025    | Preamble gains a metadata QMap                    |
 | V_4_6   | 2025    | Preamble unified into a single metadata QMap (dolphin filename and scene rect folded in) |
-| V_4_7   | 2026    | QNEConnection uses QMap-based serialization       |
+| V_4_7   | 2026    | Connection uses QMap-based serialization          |
 | V_5_0   | 2026    | File format version bump for 5.0.0                |
+| V_5_1   | 2026    | Versioned blob registry                           |
 
 The deserialization code reads the file version and applies automatic migrations as needed. Reading older versions is **always** supported.
+
+### Revision Scheme Beyond V_5_1: Rev100, Rev101
+
+Past `V_5_1`, `App/Versions.h` switches from the legacy multi-segment `Versions::V_X_Y` constants
+(historically tied to the app version that introduced them) to **monotonic single-segment integers
+starting at 100** — `Rev100`, `Rev101`, and so on. This keeps the on-disk encoding
+(`QVersionNumber`) unchanged, since `QVersionNumber(100)` still compares greater than every legacy
+`V_X_Y` segment-by-segment, so existing readers and version comparisons keep working unmodified.
+The named predicate functions that gate behavior on these revisions (e.g.
+`VersionInfo::hasVersionedBlobRegistry()`) live in `App/IO/VersionInfo.h`, same as before — only
+the version constants themselves moved to `App/Versions.h`.
+
+Revisions introduced so far:
+
+| Revision | Key Changes                                                                 |
+|----------|------------------------------------------------------------------------------|
+| Rev100   | Circuit payload (metadata + elements + connections) is zlib-compressed after the header |
+| Rev101   | "Slim portable payload": elides default-valued fields, derives port serialIds from element id + position, and omits non-IC port names and resource-path appearance slots |
 
 ---
 
@@ -56,7 +75,7 @@ Converts a circuit into an Arduino sketch:
 - Maps circuit inputs/outputs to GPIO pins.
 - Emits `setup()` with `pinMode()` calls.
 - Emits `computeLogic()` with boolean expressions for combinational logic and state machines for sequential elements.
-- Supports multiple board configurations (Uno, Mega, etc.).
+- Supports multiple board configurations: Arduino UNO R3/R4, Arduino Nano, Arduino Mega 2560, and ESP32 (WiFi/Bluetooth).
 - Generates testbench for validation.
 - Supports IC hierarchy.
 
@@ -73,7 +92,7 @@ Converts a circuit into synthesizable SystemVerilog:
 
 ## BeWavedDolphin (Waveform Viewer)
 
-The built-in waveform viewer (`App/BeWavedDolphin/`) provides signal visualization, similar to GTKWave:
+The built-in waveform viewer (`App/BeWavedDolphin/`) provides signal visualization, similar to GTKWave. The tool grew from a handful of files into a set of focused classes:
 
 - **`BeWavedDolphin.cpp`**: main tool window
 - **`BeWavedDolphinUI.cpp`**: generated UI layout
@@ -81,6 +100,14 @@ The built-in waveform viewer (`App/BeWavedDolphin/`) provides signal visualizati
 - **`SignalModel.cpp`**: data model with input and output signals
 - **`SignalDelegate.cpp`**: item delegate for signal cells
 - **`Serializer.cpp`**: saves/loads waveform captures
+- **`DolphinClipboard.cpp`**: copy/paste for waveform cells
+- **`DolphinCommands.cpp`**: undo/redo commands for waveform edits
+- **`DolphinEdits.cpp`**: waveform cell edit operations
+- **`DolphinFile.cpp`**: waveform file open/save workflow
+- **`DolphinExporter.cpp`**: PDF/PNG/text export
+- **`DolphinModelBuilder.cpp`**: builds the signal table from a simulation run
+- **`WaveformSimulator.cpp`**: drives the circuit simulation used to fill the waveform
+- **`DolphinZoom.cpp`**: waveform view zoom handling
 
 **Features:**
 - **Table-based**: Rows = signals, Columns = time steps.
@@ -88,6 +115,7 @@ The built-in waveform viewer (`App/BeWavedDolphin/`) provides signal visualizati
 - **Visualization**: Renders waveforms as line plots or binary values.
 - **Export**: PDF, PNG, and text formats.
 - **Interactive**: Users can edit input patterns, set clock waves, and zoom.
+- **Undo/Redo**: Waveform cell edits are undoable, backed by `DolphinCommands`.
 
 Access it from the **Simulation** menu → **Waveform** (Ctrl+W) to see how signals propagate through a circuit over time. Ideal for analyzing sequential circuits.
 
@@ -107,7 +135,7 @@ wiRedPanda supports 39 languages:
 
 - `.ts` files (Qt Linguist) in `App/Resources/Translations/`
 - Managed via [Weblate](https://hosted.weblate.org/projects/wiredpanda/wiredpanda)
-- Compiled to `.qm` during build
+- Compiled to `.qm` and merged directly into the binary during build via Qt's `qt_add_translations()` — see the [Translation Guide](How-to-translate.md) for details
 - Uses `tr()` and `QT_TR_NOOP()` in code
 
 To add a new translatable string:

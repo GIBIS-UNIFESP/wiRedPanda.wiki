@@ -28,6 +28,7 @@ For developers working on the wiRedPanda codebase:
 - 🖼️ **Scene, ports, and UI** → [Scene and UI](Scene-and-UI.md) (connections, undo/redo, workspace)
 - 💾 **File formats and export** → [File Format and Code Generation](File-Format-and-Code-Generation.md) (`.panda`, Arduino, SystemVerilog)
 - 🧪 **Testing and CI/CD** → [Testing and CI](Testing-and-CI.md) (test framework, coverage, GitHub Actions)
+- 🎓 **Guided learning content** → [Exercises and Tours](Exercises-and-Tours.md) (circuit-challenge Exercises, UI Tours, contributor workflow)
 
 ## Features
 
@@ -44,6 +45,10 @@ For developers working on the wiRedPanda codebase:
 - **Wireless Nodes**: Connect distant circuit parts wirelessly using Tx/Rx node pairs
 - **Auto-Migration**: Automatic file format upgrades with versioned backups
 - **Auto-Update**: Built-in update notifications via GitHub Releases
+- **Guided Tours and Exercises**: Built-in UI Tours and step-by-step circuit-building Exercises, with progress tracked automatically; new users get a guided tour automatically on first launch
+- **Canvas Minimap**: A draggable, resizable overview of large circuits
+- **Searchable Palette**: Filter the element palette by name instead of hunting through category tabs
+- **Align and Distribute**: Tidy up multi-element selections with one click
 
 ## Learning Path
 

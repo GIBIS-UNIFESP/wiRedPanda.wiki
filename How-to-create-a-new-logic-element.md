@@ -292,6 +292,7 @@ Congratulations on creating a new wiRedPanda element! 🎉
 - 🧪 **Testing your element** → [Testing and CI](Testing-and-CI.md) (CircuitBuilder, test utilities)
 - 🔧 **Create more complex elements** with multiple outputs or special behaviors
 - 🎨 **Design element families** with consistent visual themes
+- 🎓 **Teach your new element** → [Exercises and Tours](Exercises-and-Tours.md) (add a circuit Exercise or guided UI Tour that showcases it)
 
 ### 🤝 **Help Others**
 

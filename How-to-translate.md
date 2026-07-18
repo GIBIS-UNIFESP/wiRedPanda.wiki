@@ -80,7 +80,8 @@ Help make wiRedPanda accessible to users worldwide by contributing translations!
 
 ### Translation Process (All Platforms)
 
-1. **Update translation files** from source code:
+1. **Update translation files** from source code (also prunes obsolete/unused strings, so re-run
+   this any time after translating to clean up):
 
    ```bash
    cmake --build build --target update_translations
@@ -102,28 +103,24 @@ Help make wiRedPanda accessible to users worldwide by contributing translations!
    - Mark as "Done" when satisfied
    - Save regularly (Ctrl+S)
 
-5. **Compile translations**:
+5. **Build the app** — translations are compiled and merged directly into the binary
+   automatically as part of the normal build (via Qt's `qt_add_translations()`), so there's no
+   separate "compile translations" step to run:
 
    ```bash
-   cmake --build build --target lrelease
+   cmake --build build
    ```
 
-6. **Clean up obsolete strings**:
-
-   ```bash
-   cmake --build build --target update_translations
-   ```
-
-7. **Test your translations**:
+6. **Test your translations**:
    - Run wiRedPanda
    - Change language via the **Language** menu in the menu bar
    - Verify translations appear correctly
 
-8. **Submit your work**:
+7. **Submit your work**:
    - Commit changes to `.ts` files
    - Create pull request → [Git Guide](Git-Guide.md)
 
-9. **Done!** 🎉
+8. **Done!** 🎉
 
 ## Testing Your Translations
 
@@ -134,6 +131,15 @@ Help make wiRedPanda accessible to users worldwide by contributing translations!
    - Correct context and meaning
    - Consistency across the interface
    - Proper handling of special characters
+
+> **Note**: standard Qt dialog chrome (e.g. the native file-open dialog's own buttons) is
+> translated by merging in Qt's own upstream `qtbase` translations at build time
+> (`MERGE_QT_TRANSLATIONS`), separately from wiRedPanda's own `.ts` catalog. Qt doesn't ship an
+> upstream translation for every language wiRedPanda supports, and a couple of wiRedPanda's
+> locale codes don't exactly match Qt's own (e.g. `pt` vs. Qt's `pt_BR`, `zh_Hans`/`zh_Hant` vs.
+> Qt's `zh_CN`/`zh_TW`) — for those languages, wiRedPanda's own UI is still fully translated, but
+> a few standard OS-level dialog strings may fall back to English. That's a Qt-upstream gap, not
+> an incomplete wiRedPanda translation.
 
 ## Getting Help
 

@@ -4,7 +4,7 @@ This page covers wiRedPanda's test framework, how to write and run tests, covera
 
 ## Test Organization
 
-wiRedPanda has a comprehensive test suite with **175 test classes**. All tests compile into a single binary: `build/test_wiredpanda`. Each test class is a `QObject` with private slots as test methods.
+wiRedPanda has a comprehensive test suite with **192 test classes**. All tests compile into a single binary: `build/test_wiredpanda`. Each test class is a `QObject` with private slots as test methods.
 
 ```
 Tests/
@@ -14,13 +14,16 @@ Tests/
 │   ├── Common/                #   Utility tests
 │   ├── Core/                  #   Core type tests
 │   ├── Elements/              #   Individual element tests
+│   ├── Exercise/              #   ExerciseEngine tests
 │   ├── Factory/               #   ElementFactory tests
 │   ├── Logic/                 #   Logic gate tests
-│   ├── Nodes/                 #   Port and connection tests
+│   ├── MCP/                   #   MCP server tests (internal use)
 │   ├── Scene/                 #   QGraphicsScene tests
 │   ├── Serialization/         #   Serialization tests
 │   ├── Simulation/            #   Simulation engine tests
-│   └── Ui/                    #   UI component tests
+│   ├── Tour/                  #   TourEngine tests
+│   ├── Ui/                    #   UI component tests
+│   └── Wiring/                #   Port and connection tests
 ├── Integration/               # Integration tests
 │   ├── IC/                    #   Hierarchical IC tests (9 levels)
 │   │   ├── Components/        #     .panda IC fixture files
@@ -56,6 +59,7 @@ Tests/
 │   ├── ICTestHelpers.h        #   IC test helpers
 │   └── StubFileDialogProvider.h  # Testable file dialog stub
 ├── Fixtures/                  # Test .panda files
+├── Fuzz/                      # libFuzzer harnesses (local/manual, not run in CI — see below)
 └── Runners/
     ├── RunnerUtils.h          # Test suite runner helpers
     └── TestWiredpanda.cpp     # Unified test entry point
@@ -92,21 +96,27 @@ sw2.setOn(false);
 sim->update();
 
 // Read outputs
-bool result = TestUtils::getInputStatus(&led);  // false (1 AND 0 = 0)
+bool result = TestUtils::inputStatus(&led);  // false (1 AND 0 = 0)
 ```
 
 **Useful helpers:**
 
 | Function                                        | Purpose                                  |
 |-------------------------------------------------|------------------------------------------|
-| `TestUtils::createSwitches(n)`                  | Create n input switches                  |
-| `TestUtils::setInputValues(switches, bools)`    | Set multiple switches at once            |
+| `TestUtils::createWorkspace()`                  | Create a `std::unique_ptr<WorkSpace>` with an initialized scene |
 | `TestUtils::setMultiBitInput(switches, int)`    | Decompose an integer into bits           |
 | `TestUtils::readMultiBitOutput<T>(elms, port)`  | Combine multiple outputs into an integer |
 | `TestUtils::clockCycle(sim, clk)`               | Full clock pulse: LOW -> HIGH -> LOW     |
 | `TestUtils::clockToggle(sim, clk)`              | Single clock edge toggle                 |
-| `TestUtils::getInputStatus(elm)`                | Read input port 0 as bool               |
-| `TestUtils::getOutputStatus(elm)`               | Read output port 0 as bool              |
+| `TestUtils::inputStatus(elm, port = 0)`         | Read a port's input status as bool       |
+| `TestUtils::outputStatus(elm, port = 0)`        | Read a port's output status as bool      |
+| `TestUtils::countConnections(scene)`            | Count `Connection` items in a scene      |
+| `TestUtils::sceneConnections(scene)`            | List all `Connection` items in a scene   |
+
+> **Note**: `getInputStatus`/`getOutputStatus` were renamed to `inputStatus`/`outputStatus` (and
+> `createSwitches`/`setInputValues` were removed) in a project-wide cleanup that dropped the
+> `get`-prefix from public accessor APIs. If you see the old names in older code or forks, use the
+> table above instead.
 
 ---
 
@@ -152,19 +162,19 @@ void TestMyGate::testAndTruthTable()
 
     // 0 AND 0 = 0
     sw0.setOn(false); sw1.setOn(false); sim->update();
-    QCOMPARE(TestUtils::getInputStatus(&led), false);
+    QCOMPARE(TestUtils::inputStatus(&led), false);
 
     // 0 AND 1 = 0
     sw0.setOn(false); sw1.setOn(true); sim->update();
-    QCOMPARE(TestUtils::getInputStatus(&led), false);
+    QCOMPARE(TestUtils::inputStatus(&led), false);
 
     // 1 AND 0 = 0
     sw0.setOn(true); sw1.setOn(false); sim->update();
-    QCOMPARE(TestUtils::getInputStatus(&led), false);
+    QCOMPARE(TestUtils::inputStatus(&led), false);
 
     // 1 AND 1 = 1
     sw0.setOn(true); sw1.setOn(true); sim->update();
-    QCOMPARE(TestUtils::getInputStatus(&led), true);
+    QCOMPARE(TestUtils::inputStatus(&led), true);
 }
 ```
 
@@ -197,16 +207,16 @@ void TestMyFlipFlop::testDFlipFlop()
     sim->update();
     TestUtils::clockCycle(sim, &swClk);       // LOW -> HIGH -> LOW
 
-    QCOMPARE(TestUtils::getInputStatus(&ledQ), true);
-    QCOMPARE(TestUtils::getInputStatus(&ledNQ), false);
+    QCOMPARE(TestUtils::inputStatus(&ledQ), true);
+    QCOMPARE(TestUtils::inputStatus(&ledNQ), false);
 
     // Set D = 0, then pulse clock
     swD.setOn(false);
     sim->update();
     TestUtils::clockCycle(sim, &swClk);
 
-    QCOMPARE(TestUtils::getInputStatus(&ledQ), false);
-    QCOMPARE(TestUtils::getInputStatus(&ledNQ), true);
+    QCOMPARE(TestUtils::inputStatus(&ledQ), false);
+    QCOMPARE(TestUtils::inputStatus(&ledNQ), true);
 }
 ```
 
@@ -314,7 +324,7 @@ ctest --preset debug --verbose
 - Method names start with `test`
 - Use `QVERIFY(condition)` for boolean assertions
 - Use `QCOMPARE(actual, expected)` for comparisons
-- Use a try/catch with `QVERIFY2(exceptionThrown, "message")` for exception tests
+- Use `QVERIFY_THROWS(ExceptionType, expr)` for exception tests (a `TestUtils.h` macro wrapping `QVERIFY_THROWS_EXCEPTION` on Qt 6.7+ or `QVERIFY_EXCEPTION_THROWN` on older Qt)
 - **Always prefer fixing code over changing tests** to accept incorrect behavior
 
 ---
@@ -342,7 +352,46 @@ ctest --preset tsan
 cmake --preset ubsan
 cmake --build --preset ubsan
 ctest --preset ubsan
+
+# Memory Sanitizer (Clang only, uninitialized memory reads)
+cmake --preset msan
+cmake --build --preset msan
+ctest --preset msan
 ```
+
+### Fuzzing (`Tests/Fuzz/`)
+
+wiRedPanda ships **12 Clang libFuzzer harnesses** (`fuzz_deserialize`, `fuzz_ic_blob`,
+`fuzz_structured`, `fuzz_waveform`, `fuzz_clipboard`, `fuzz_old_format`, `fuzz_ic_registry`,
+`fuzz_codegen`, `fuzz_round_trip`, `fuzz_ic_file`, `fuzz_copy_panda`, `fuzz_undo`), each built
+under AddressSanitizer + UndefinedBehaviorSanitizer, targeting the `.panda`/`.dolphin` parsers,
+clipboard round-trip, IC blobs/files, code generation, and the undo/redo command system. They're
+**not** CTest targets and don't run in any CI workflow — libFuzzer drives its own input loop, so
+this is a local/manual tool for maintainers hunting memory-safety bugs, not part of the standard
+test run.
+
+```bash
+# Build the fuzzer harnesses (Clang required)
+cmake --preset fuzzer
+cmake --build --preset fuzzer
+
+# Bootstrap a seed corpus from the project's example .panda files
+./Tests/Fuzz/build-seed-corpus.sh build-fuzzer/seed-corpus
+
+# Campaign: all harnesses in the background
+./Tests/Fuzz/run-unattended.sh build-fuzzer 4 all
+
+# Triage: one harness, single-process, stack traces inline, stops on first crash
+./Tests/Fuzz/run-debug.sh deserialize 5 1800
+
+# Coverage-only build (no sanitizers) to see which harness code the corpus never reaches
+cmake --preset fuzzer-coverage
+cmake --build --preset fuzzer-coverage
+./Tests/Fuzz/coverage-report.sh build-fuzzer-coverage
+```
+
+See `Tests/Fuzz/README.md` for the full harness table, corpus management (`merge-corpora.sh`), and
+the LSan suppressions file used by both runner scripts.
 
 ---
 
@@ -352,8 +401,8 @@ The project uses **GitHub Actions** for continuous integration:
 
 ### `build.yml` — Build and Tests
 
-- **Platform matrix**: Ubuntu, Windows, macOS
-- **Qt versions**: 6.2.4, 6.5.3, 6.8.3, 6.9.3
+- **Platform matrix**: Ubuntu (x86_64 and ARM), Windows (x86_64 and ARM), macOS
+- **Qt versions**: 6.8.3, 6.9.3
 - **Timeout**: 10 minutes for tests
 - **MCP integration test**: runs `MCP/Client/run_tests.py` after every build
 - **Artifacts**: uploads build logs on failure
@@ -369,12 +418,16 @@ The project uses **GitHub Actions** for continuous integration:
 
 ### Other Workflows
 
-| Workflow        | Purpose                                |
-|-----------------|----------------------------------------|
-| `codeql.yml`    | Code security analysis (CodeQL)        |
-| `coverage.yml`  | Code coverage tracking; uploads to Codecov |
-| `translate.yml` | Translation management                 |
-| `wasm.yml`      | WebAssembly build                      |
+| Workflow             | Purpose                                |
+|-----------------------|----------------------------------------|
+| `codeql.yml`          | Code security analysis (CodeQL)        |
+| `coverage.yml`        | Code coverage tracking; uploads to Codecov |
+| `sanitizers.yml`      | Runs the ASan/TSan/UBSan/MSan presets as their own dedicated CI job |
+| `lint.yml`            | Lints the Python trees (`MCP/Client/`, `Scripts/`, test fixture generators) with ruff/pylint/pyrefly/vulture, plus `actionlint` for the workflow YAML itself |
+| `fresh-deps.yml`      | Builds from a clean distro image using only the apt packages `BUILD.md` documents, to catch package drift and keep the CMake version floor honest |
+| `aur-publish.yml`     | Publishes the Arch Linux AUR package (`Packaging/AUR/`) |
+| `translate.yml`       | Translation management                 |
+| `wasm.yml`             | WebAssembly build                      |
 
 ---
 

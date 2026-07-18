@@ -17,6 +17,7 @@
 - [Scene and UI](Scene-and-UI)
 - [File Format and Code Generation](File-Format-and-Code-Generation)
 - [Testing and CI](Testing-and-CI)
+- [Exercises and Tours](Exercises-and-Tours)
 
 ### Project
 - [Branch Inventory](Branch-Inventory)
